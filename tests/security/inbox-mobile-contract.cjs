@@ -11,7 +11,21 @@ const store = read('dev/Stores/User/Messagelist.js');
 const snooze = read('dev/Stores/User/Snooze.js');
 const popup = read('dev/View/Popup/Snooze.js');
 const folders = read('snappymail/v/0.0.0/app/templates/Views/User/MailFolderList.html');
+const rows = read('snappymail/v/0.0.0/app/templates/Views/User/MailMessageList.html');
 const settings = read('dev/Stores/User/Settings.js');
+
+assert.doesNotMatch(rows, /friendlySize|sizeParent/, 'message rows must never fall back to byte counts');
+for (const row of rows.split('class="messageListItem"').slice(1)) {
+	assert.match(row, /class="messageSnippet"[^>]+text: preview/, 'render IMAP previews as text');
+	assert.match(row, /class="senderAvatar"/);
+	for (const action of ['quickArchive', 'quickDelete', 'quickFlag', 'quickRead']) {
+		assert.ok(row.includes('click: $root.' + action), 'missing row action ' + action);
+	}
+}
+assert.match(list, /if \(el\.closest\('\.rowActions'\)\) \{\s*return;/,
+	'row actions must not fall through to message selection');
+assert.match(rows, /click: clearSelection[\s\S]*text: messageList\.selectedCount/,
+	'the selection control must use the store count and clear cross-page selections');
 
 assert.match(settings, /useThreads: 1/,
 	'conversation threading must be the client default');

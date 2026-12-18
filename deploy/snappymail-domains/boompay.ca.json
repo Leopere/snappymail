@@ -30,7 +30,6 @@
         "search_filter": "",
         "disabled_capabilities": [
             "METADATA",
-            "PREVIEW",
             "STATUS=SIZE"
         ]
     },

@@ -129,6 +129,12 @@ export class MailMessageList extends AbstractViewRight {
 		this.allowDangerousActions = SettingsCapa('DangerousActions');
 
 		this.messageList = MessagelistUserStore;
+		this.quickArchive = (message, event) => this.archiveMessage(message, event.target.closest('.messageListItem'));
+		this.quickDelete = (message, event) => this.deleteMessage(message, event.target.closest('.messageListItem'));
+		this.quickFlag = message => listAction(message.folder,
+			message.isFlagged() ? MessageSetAction.UnsetFlag : MessageSetAction.SetFlag, [message]);
+		this.quickRead = message => listAction(message.folder,
+			message.isUnseen() ? MessageSetAction.SetSeen : MessageSetAction.UnsetSeen, [message]);
 		this.archiveAllowed = MessagelistUserStore.archiveAllowed;
 		this.canMarkAsSpam = MessagelistUserStore.canMarkAsSpam;
 		this.isSpamFolder = MessagelistUserStore.isSpamFolder;
@@ -326,6 +332,9 @@ export class MailMessageList extends AbstractViewRight {
 
 		this.selector.on('click', (event, currentMessage) => {
 			const el = event.target;
+			if (el.closest('.rowActions')) {
+				return;
+			}
 			if (el.closest('.flagParent')) {
 				if (currentMessage) {
 					const checked = MessagelistUserStore.listCheckedOrSelected();

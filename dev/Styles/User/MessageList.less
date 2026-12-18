@@ -368,7 +368,7 @@
 		display: inline;
 	}
 
-	time, .sizeParent {
+	time {
 		margin: 0 5px 0 0;
 		opacity: 0.7;
 		font-size: 80%;
@@ -605,10 +605,6 @@ html:not(.sm-msgView-bottom):not(.sm-msgView-side) .message-selected #V-MailMess
 }
 
 @media screen and (max-width: @maxMobileWidth) {
-	#V-MailMessageList .btn-toolbar:not(.hasChecked) .onCheckedShow,
-	#V-MailMessageList .hasChecked .onCheckedHide {
-		display: none;
-	}
 
 	.messageList:not(.mobileSelectionMode) .messageCheckbox {
 		display: none;
@@ -631,10 +627,6 @@ html:not(.sm-msgView-bottom):not(.sm-msgView-side) .message-selected #V-MailMess
 			flex-basis: 44px;
 			height: 44px;
 			width: 44px;
-		}
-
-		.sizeParent {
-			display: none;
 		}
 
 		.threads-len {
@@ -712,44 +704,140 @@ html:not(.sm-msgView-bottom):not(.sm-msgView-side) .message-selected #V-MailMess
 	top: 0;
 }
 
-.sm-msgView-side, .rl-mobile {
-
-	.messageListItemContent {
-		flex-wrap: wrap;
+#V-MailMessageList .btn-toolbar {
+	&:not(.hasChecked) .onCheckedShow,
+	&.hasChecked .onCheckedHide {
+		display: none;
 	}
 
-		.messageListItem {
-			line-height: 1.5;
+	.selectionCount {
+		font-size: 13px;
+		font-weight: 600;
+	}
 
-			.messageCategoryBadge {
-				order: 0;
+	@media (prefers-reduced-motion: no-preference) {
+		&.hasChecked .onCheckedShow {
+			animation: showSelection 150ms ease-out;
+		}
+	}
+}
+
+@keyframes showSelection {
+	from { opacity: 0; }
+}
+
+.messageListItem {
+	line-height: 1.45;
+
+	.senderAvatar {
+		align-self: center;
+		background: #dbeafe;
+		border-radius: 50%;
+		color: #203652;
+		flex: 0 0 36px;
+		font-size: 13px;
+		font-weight: 650;
+		line-height: 36px;
+		margin-inline: 5px;
+		text-align: center;
+		&[data-color="1"] { background: #caeee2; }
+		&[data-color="2"] { background: #ebe1fc; }
+		&[data-color="3"] { background: #ffe3cf; }
+		&[data-color="4"] { background: #f6dce8; }
+	}
+
+	.messageListItemContent {
+		align-items: center;
+		flex-wrap: wrap;
+		padding-block: 9px;
+		padding-inline-end: 8px;
+	}
+
+	.messageCheckbox {
+		align-self: center;
+		padding-top: 0;
+	}
+
+	.senderParent {
+		flex: 1 1 0;
+		font-size: 1.06em;
+	}
+
+	.subjectParent {
+		flex: 1 0 100%;
+		order: 2;
+	}
+
+	.flagParent, .attachmentParent, time {
+		order: 1;
+	}
+
+	.messageSnippet {
+		flex: 1 0 100%;
+		min-width: 0;
+		opacity: .76;
+		order: 3;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.rowActions {
+		display: none;
+	}
+
+	@media (min-width: @maxMobileWidth + 1px) and (hover: hover) {
+		.rowActions {
+			background: var(--panel-bg-clr, #fff);
+			border-radius: 9px;
+			box-shadow: 0 1px 6px #0002;
+			display: flex;
+			inset-inline-end: 8px;
+			opacity: 0;
+			pointer-events: none;
+			position: absolute;
+			top: 5px;
+
+			button {
+				background: transparent;
+				border: none;
+				border-radius: 8px;
+				color: inherit;
+				cursor: pointer;
+				font-size: 17px;
+				height: 36px;
+				width: 36px;
+				&:hover, &[aria-pressed="true"] { background: #80808030; }
+			}
+		}
+
+		&:hover .messageListItemContent, .messageListItemContent:focus-within {
+			time, .attachmentParent, .flagParent {
+				display: none;
 			}
 
-		.messageCheckbox {
-			padding-top: 0.8em;
+			.senderParent, .subjectParent {
+				box-sizing: border-box;
+				padding-inline-end: 150px;
+			}
 		}
 
-		.senderParent {
-			flex: 1 0 25%;
+		&:hover .rowActions, .rowActions:focus-within {
+			opacity: 1;
+			pointer-events: auto;
+		}
+	}
+}
+
+@media screen and (max-width: @maxMobileWidth) {
+	#V-MailMessageList .btn-toolbar.hasChecked {
+		.btn {
+			min-width: 36px;
+			padding-inline: 5px;
 		}
 
-		.subjectParent {
-			flex: 1 0 auto;
-			line-height: 16px;
-			order: 1;
-			width: calc(100% - 80px);
-		}
-
-		.flagParent {
-			order: 1;
-		}
-
-		.sizeParent {
-			order: 2;
-		}
-
-		.attachmentParent {
-			order: 3;
+		.selectionCount {
+			font-size: 12px;
 		}
 	}
 }

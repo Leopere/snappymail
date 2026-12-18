@@ -1,11 +1,14 @@
 <div class="btn-toolbar" data-bind="css: {'hasChecked':messageList.hasChecked}">
-	<a class="btn btn-thin fontastic toggleLeft" data-i18n="[title]SHORTCUTS_HELP/TAB_FOLDER_LIST"></a>
+	<a class="btn btn-thin fontastic toggleLeft onCheckedHide" data-i18n="[title]SHORTCUTS_HELP/TAB_FOLDER_LIST"></a>
 	<a class="btn buttonCompose onCheckedHide" data-bind="click: composeClick, css: {'btn-warning': composeInEdit, 'btn-success': !composeInEdit()}" data-i18n="[title]FOLDER_LIST/BUTTON_NEW_MESSAGE">
 		<i class="fontastic compose-plus">&#xE100;</i>
 	</a>
 	<a class="btn onCheckedHide" data-bind="click: reload" data-i18n="[title]MESSAGE_LIST/BUTTON_RELOAD">
 		<i class="icon-refresh"></i>
 	</a>
+	<button type="button" class="btn selectionCount onCheckedShow" data-bind="click: clearSelection, attr: {title: clearSelectionText, 'aria-label': clearSelectionText}">
+		<span data-bind="text: messageList.selectedCount()"></span> selected ×
+	</button>
 	<a href="#" tabindex="-1" class="btn onCheckedShow" data-bind="command: moveCommand" data-i18n="[title]GLOBAL/MOVE_TO">
 		<i class="icon-copy visible-on-ctrl-btn"></i>
 		<i class="fontastic hidden-on-ctrl-btn">&#xE105;</i>
@@ -182,7 +185,9 @@
 					<div class="messageCheckbox" role="checkbox" tabindex="0" aria-label="Select message"
 						data-bind="attr: {'aria-checked': checked() ? 'true' : 'false'}">
 						<div class="checkboxMessage fontastic" data-bind="text: checked() ? '☑' : '☐'"></div>
-					</div><div class="messageListItemContent">
+					</div>
+					<span class="senderAvatar" aria-hidden="true" data-bind="text: senderInitials, attr: {'data-color': senderColor}"></span>
+					<div class="messageListItemContent">
 						<div class="flagParent fontastic" title="Toggle pin" aria-label="Toggle pin"></div>
 						<div class="senderParent" data-bind="attr: {title: senderClearEmailsString}, text: senderEmailsString"></div>
 						<div class="subjectParent" data-bind="text: subject"></div>
@@ -197,7 +202,14 @@
 						<div class="attachmentParent">
 							<i data-bind="css: attachmentIconClass"></i>
 						</div>
-						<div class="sizeParent" data-bind="text: friendlySize()"></div>
+						<div class="messageSnippet" data-bind="text: preview"></div>
+						<div class="rowActions">
+							<button type="button" class="fontastic" title="Archive" aria-label="Archive" data-bind="visible: $root.archiveAllowed, click: $root.quickArchive, clickBubble: false">🗄</button>
+							<button type="button" class="fontastic" title="Delete" aria-label="Delete" data-bind="click: $root.quickDelete, clickBubble: false">🗑</button>
+							<button type="button" class="fontastic" title="Toggle pin" aria-label="Toggle pin" data-bind="click: $root.quickFlag, clickBubble: false, attr: {'aria-pressed': isFlagged()}">📌</button>
+							<button type="button" class="fontastic" data-bind="click: $root.quickRead, clickBubble: false, text: isUnseen() ? '&#xE102;' : '&#xE103;',
+								attr: {title: isUnseen() ? 'Mark read' : 'Mark unread', 'aria-label': isUnseen() ? 'Mark read' : 'Mark unread'}"></button>
+						</div>
 						<time data-bind="attr:{'data-time-format':$root.timeFormat()}, time: dateTimestamp"></time>
 					</div>
 				</div>
@@ -222,7 +234,9 @@
 					<div class="messageCheckbox" role="checkbox" tabindex="0" aria-label="Select message"
 						data-bind="attr: {'aria-checked': checked() ? 'true' : 'false'}">
 						<div class="checkboxMessage fontastic" data-bind="text: checked() ? '☑' : '☐'"></div>
-					</div><div class="messageListItemContent" data-bind="attr:{style:indent()}, css:{reply:indent()}">
+					</div>
+					<span class="senderAvatar" aria-hidden="true" data-bind="text: senderInitials, attr: {'data-color': senderColor}"></span>
+					<div class="messageListItemContent" data-bind="attr:{style:indent()}, css:{reply:indent()}">
 						<div class="flagParent fontastic" title="Toggle pin" aria-label="Toggle pin"></div>
 						<div class="senderParent" data-bind="attr: {title: senderClearEmailsString}, text: senderEmailsString"></div>
 						<div class="subjectParent" data-bind="text: subject"></div>
@@ -237,7 +251,14 @@
 						<div class="attachmentParent">
 							<i data-bind="css: attachmentIconClass"></i>
 						</div>
-						<div class="sizeParent" data-bind="text: friendlySize()"></div>
+						<div class="messageSnippet" data-bind="text: preview"></div>
+						<div class="rowActions">
+							<button type="button" class="fontastic" title="Archive" aria-label="Archive" data-bind="visible: $root.archiveAllowed, click: $root.quickArchive, clickBubble: false">🗄</button>
+							<button type="button" class="fontastic" title="Delete" aria-label="Delete" data-bind="click: $root.quickDelete, clickBubble: false">🗑</button>
+							<button type="button" class="fontastic" title="Toggle pin" aria-label="Toggle pin" data-bind="click: $root.quickFlag, clickBubble: false, attr: {'aria-pressed': isFlagged()}">📌</button>
+							<button type="button" class="fontastic" data-bind="click: $root.quickRead, clickBubble: false, text: isUnseen() ? '&#xE102;' : '&#xE103;',
+								attr: {title: isUnseen() ? 'Mark read' : 'Mark unread', 'aria-label': isUnseen() ? 'Mark read' : 'Mark unread'}"></button>
+						</div>
 						<time data-time-format="AUTO" data-bind="time: dateTimestamp"></time>
 					</div>
 				</div>

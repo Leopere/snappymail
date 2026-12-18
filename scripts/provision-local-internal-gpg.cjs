@@ -110,7 +110,6 @@ template = {
         'disabled_capabilities': [
             'METADATA',
             'OBJECTID',
-            'PREVIEW',
             'STATUS=SIZE'
         ],
         'use_expunge_all_on_delete': False,

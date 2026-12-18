@@ -197,11 +197,10 @@ export class MailMessageView extends AbstractViewRight {
 
 			messageCategoryWritable: () => !!getFolderFromCacheList(currentMessage()?.folder)?.tagsAllowed(),
 
-			tagsToHTML: () => currentMessage()?.flags().map(value =>
-					isAllowedKeyword(value)
-					? '<span class="focused msgflag-'+value+'">' + i18n('MESSAGE_TAGS/'+value,0,value) + '</span>'
-					: ''
-				).join(' '),
+			assignedTags: () => (currentMessage()?.flags() || []).filter(isAllowedKeyword).map(value => ({
+				css: 'msgflag-' + value,
+				label: i18n('MESSAGE_TAGS/' + value, 0, value)
+			})),
 
 			askReadReceipt: () => currentMessage()?.readReceipt
 				&& !(MessagelistUserStore.isDraftFolder() || MessagelistUserStore.isSentFolder())
@@ -231,59 +230,12 @@ export class MailMessageView extends AbstractViewRight {
 
 			canBeRepliedOrForwarded: () => !MessagelistUserStore.isDraftFolder() && this.messageVisible(),
 
-			dkimIcon: () => {
-				switch (this.dkimData()[0]) {
-					case 'none':
-						return '○';
-					case 'pass':
-						return '✔';
-					default:
-						return '✖';
-				}
-			},
-			dkimIconClass: () => 'pass' === this.dkimData()[0]
-				? 'iconcolor-green'
-				: 'none' === this.dkimData()[0] ? 'message-authentication-neutral' : 'iconcolor-red',
-			dkimTitle:() => {
-				const dkim = this.dkimData();
-				return dkim[0] ? dkim[2] || 'DKIM: ' + dkim[0] : '';
-			},
-
-			spfIcon: () => {
-				switch (this.spfData()[0]) {
-					case 'none':
-						return '○';
-					case 'pass':
-						return '✔';
-					default:
-						return '✖';
-				}
-			},
-			spfIconClass: () => 'pass' === this.spfData()[0]
-				? 'iconcolor-green'
-				: 'none' === this.spfData()[0] ? 'message-authentication-neutral' : 'iconcolor-red',
-			spfTitle:() => {
-				const spf = this.spfData();
-				return spf[0] ? spf[2] || 'SPF: ' + spf[0] : '';
-			},
-
-			dmarcIcon: () => {
-				switch (this.dmarcData()[0]) {
-					case 'none':
-						return '○';
-					case 'pass':
-						return '✔';
-					default:
-						return '✖';
-				}
-			},
-			dmarcIconClass: () => 'pass' === this.dmarcData()[0]
-				? 'iconcolor-green'
-				: 'none' === this.dmarcData()[0] ? 'message-authentication-neutral' : 'iconcolor-red',
-			dmarcTitle:() => {
-				const dmarc = this.dmarcData();
-				return dmarc[0] ? dmarc[2] || 'DMARC: ' + dmarc[0] : '';
-			},
+			authResults: () => [
+				['DKIM', this.dkimData()],
+				['DMARC', this.dmarcData()],
+				['SPF', this.spfData()]
+			].filter(([, [status]]) => status && status !== 'none')
+				.map(([name, [status, , detail]]) => ({ name, status, detail })),
 
 			showWhitelistOptions: () => 'match' === SettingsUserStore.viewImages(),
 

@@ -320,6 +320,13 @@ export class MessageModel extends AbstractModel {
 			[FolderUserStore.sentFolder(), FolderUserStore.draftsFolder()].includes(this.folder) ? 'to' : 'from'
 		];
 		this.senderEmailsString = list.toString(true);
+		const sender = list[0],
+			address = sender?.email || '',
+			words = (sender?.name || address.split('@')[0]).match(/[\p{L}\p{N}]+/gu) || [];
+		const initials = words.length > 1 ? [words[0], words[words.length - 1]] : words;
+		this.senderInitials = initials.map(word => [...word.toUpperCase()][0]).join('') || '?';
+		this.senderColor = [...(address || this.senderEmailsString).toLowerCase()]
+			.reduce((hash, char) => (hash * 31 + char.codePointAt(0)) % 5, 0);
 		this.senderClearEmailsString = list.map(email => email?.email).filter(email => email).join(', ');
 	}
 

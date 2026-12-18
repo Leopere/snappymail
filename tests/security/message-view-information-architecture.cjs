@@ -35,6 +35,12 @@ assert.doesNotMatch(navigation, /[×‹›✓]/,
 	'the top toolbar must not mix unsupported fallback glyphs into the icon font');
 assert.match(template, /class="btn message-primary-action buttonReply"/,
 	'Reply must be the clear primary message action');
+const primary = template.slice(template.indexOf('class="message-default-action"'), menuStart);
+for (const command of ['replyCommand', 'replyAllCommand', 'forwardCommand']) {
+	assert.ok(primary.includes('command: ' + command), command + ' must be accessible outside More');
+}
+assert.match(template, /class="messageTags"[^>]+visible: assignedTags/);
+assert.match(template, /class="message-authentication"[^>]+visible: authResults/);
 assert.match(template, /class="btn dropdown-toggle message-more-button"/,
 	'secondary abilities must remain discoverable behind a labelled More control');
 assert.match(template, /class="message-identity-main"/,

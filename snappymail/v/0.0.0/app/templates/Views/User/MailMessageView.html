@@ -49,10 +49,8 @@
 				<div class="message-correspondent">
 					<div class="informationShort message-from-line">
 						<span class="from" data-bind="html: viewFromShort, attr:{ title: message().from }"></span>
-						<span class="message-authentication" aria-label="Sender authentication">
-							<i class="fontastic" data-bind="text: dkimIcon, css: dkimIconClass, attr:{ title: dkimTitle }"></i>
-							<i class="fontastic" data-bind="text: dmarcIcon, css: dmarcIconClass, attr:{ title: dmarcTitle }"></i>
-							<i class="fontastic" data-bind="text: spfIcon, css: spfIconClass, attr:{ title: spfTitle }"></i>
+						<span class="message-authentication" aria-label="Sender authentication" data-bind="visible: authResults().length, foreach: authResults">
+							<span data-bind="text: name + ' ' + status, attr: {title: detail}, css: {'iconcolor-green': status === 'pass', 'iconcolor-red': status === 'fail'}"></span>
 						</span>
 					</div>
 					<div class="message-envelope-summary" data-bind="hidden: showFullInfo">
@@ -79,15 +77,37 @@
 					<a class="btn buttonEdit fontastic" data-bind="visible: isDraftFolder(), command: editCommand"
 						data-i18n="[title]MESSAGE/BUTTON_EDIT">🖉</a>
 					<span class="message-default-action" data-bind="visible: canBeRepliedOrForwarded">
-						<a class="btn message-primary-action buttonReply" data-i18n="[title]MESSAGE/BUTTON_REPLY" data-bind="visible: 1 == msgDefaultAction(), command: replyCommand">
+						<a class="btn message-primary-action buttonReply" data-i18n="[title]MESSAGE/BUTTON_REPLY" data-bind="css: {preferred: 1 == msgDefaultAction()}, command: replyCommand">
 							<span class="fontastic" aria-hidden="true">←</span>
 							<span data-i18n="MESSAGE/BUTTON_REPLY"></span>
 						</a>
-						<a class="btn message-primary-action buttonReplyAll" data-i18n="[title]MESSAGE/BUTTON_REPLY_ALL" data-bind="visible: 2 == msgDefaultAction(), command: replyAllCommand">
+						<a class="btn message-primary-action buttonReplyAll" data-i18n="[title]MESSAGE/BUTTON_REPLY_ALL" data-bind="css: {preferred: 2 == msgDefaultAction()}, command: replyAllCommand">
 							<span class="fontastic" aria-hidden="true">↞</span>
 							<span data-i18n="MESSAGE/BUTTON_REPLY_ALL"></span>
 						</a>
+						<a class="btn message-primary-action buttonForward" data-i18n="[title]MESSAGE/BUTTON_FORWARD" data-bind="command: forwardCommand">
+							<span class="fontastic" aria-hidden="true">→</span>
+							<span data-i18n="MESSAGE/BUTTON_FORWARD"></span>
+						</a>
 					</span>
+					<!-- ko if: tagsAllowed -->
+					<div class="btn-group" data-bind="registerBootstrapDropdown: true">
+						<a class="btn btn-thin btn-transparent dropdown-toggle message-tags-button" id="tags-dropdown-id"
+							href="#" tabindex="0" data-i18n="[title]MESSAGE/TAGS">
+							<span class="fontastic" aria-hidden="true">🏷</span>
+						</a>
+						<menu class="dropdown-menu right-edge" role="menu" aria-labelledby="tags-dropdown-id">
+							<div data-bind="foreach: message().tagOptions()">
+								<li role="presentation">
+									<a href="#" tabindex="-1" data-icon="☐" data-bind="click: toggle, text: label, attr:{ title: value, class: css, 'data-icon': checked ? '☑' : '☐' }"></a>
+								</li>
+							</div>
+							<li role="presentation" class="dividerbar">
+								<a href="#" tabindex="-1" data-icon="✚" data-bind="click: newTag" data-i18n="MESSAGE/NEW_TAG"></a>
+							</li>
+						</menu>
+					</div>
+					<!-- /ko -->
 					<div class="btn-group message-actions-dropdown" data-bind="registerBootstrapDropdown: true, initDom: actionsMenu">
 						<a class="btn dropdown-toggle message-more-button" id="more-view-dropdown-id" href="#" role="button"
 							aria-haspopup="true" tabindex="0" data-i18n="[title]GLOBAL/MORE">
@@ -271,28 +291,11 @@
 				</table>
 			</div>
 			<div class="hasVirus" data-bind="visible: message().hasVirus" data-i18n="MESSAGE/HAS_VIRUS_WARNING"></div>
-			<!-- ko if: tagsAllowed -->
-			<div class="messageTags">
-				<span class="messageAssignedTags" data-bind="html: tagsToHTML"></span>
-				<div class="btn-group" data-bind="registerBootstrapDropdown: true">
-					<a class="btn btn-thin btn-transparent dropdown-toggle message-tags-button" id="tags-dropdown-id"
-						href="#" tabindex="0" data-i18n="[title]MESSAGE/TAGS">
-						<span class="fontastic" aria-hidden="true">🏷</span>
-						<span data-i18n="MESSAGE/TAGS"></span>
-					</a>
-					<menu class="dropdown-menu" role="menu" aria-labelledby="tags-dropdown-id">
-						<div data-bind="foreach: message().tagOptions()">
-							<li role="presentation">
-								<a href="#" tabindex="-1" data-icon="☐" data-bind="click: toggle, text: label, attr:{ title: value, class: css, 'data-icon': checked ? '☑' : '☐' }"></a>
-							</li>
-						</div>
-						<li role="presentation" class="dividerbar">
-							<a href="#" tabindex="-1" data-icon="✚" data-bind="click: newTag" data-i18n="MESSAGE/NEW_TAG"></a>
-						</li>
-					</menu>
-				</div>
+			<div class="messageTags" data-bind="visible: assignedTags().length">
+				<span class="messageAssignedTags" data-bind="foreach: assignedTags">
+					<span class="focused" data-bind="text: label, css: css"></span>
+				</span>
 			</div>
-			<!-- /ko -->
 		</div>
 		<div id="messageItem">
 			<div tabindex="0" data-bind="hasfocus: messageDomFocused">

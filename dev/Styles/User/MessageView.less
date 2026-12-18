@@ -144,17 +144,23 @@
 		}
 
 		.message-default-action {
+			gap: 4px;
 			display: inline-flex;
 		}
 
 		.message-primary-action {
+			&:not(.preferred) {
+				background: transparent;
+				border-color: #8885;
+				color: inherit;
+			}
 			background: var(--brand-primary-color, #1677d2);
 			border-color: var(--brand-primary-color, #1677d2);
 			border-radius: 9px;
 			color: #fff;
 			font-weight: 650;
 			gap: 6px;
-			padding: 0 13px;
+			padding: 0 9px;
 			text-shadow: none;
 
 			&:hover,
@@ -400,34 +406,28 @@
 	}
 
 	.messageTags {
-		align-items: center;
 		display: flex;
-		gap: 7px;
 		margin-top: 8px;
-		max-width: 1180px;
-		width: fit-content;
 	}
-	.messageTags > * {
-		flex: 0 1 auto;
-	}
+
 	.messageAssignedTags {
 		flex: 0 1 auto;
-	}
-	.messageAssignedTags span {
-		border: 1px solid #808080;
-		line-height: 2;
-		padding: 2px;
-		white-space: nowrap;
-	}
-	.message-tags-button {
-		align-items: center;
-		display: inline-flex;
+		display: flex;
+		flex-wrap: wrap;
 		gap: 5px;
-		white-space: nowrap;
 
-		> .fontastic + span {
-			margin-left: 0;
+		span {
+			background: #8882;
+			border: 1px solid #8884;
+			border-radius: 6px;
+			font-size: 12px;
+			overflow-wrap: anywhere;
+			padding: 2px 7px;
 		}
+	}
+
+	.message-tags-button {
+		border-radius: 9px;
 	}
 
 	.messageItemHeader {
@@ -488,7 +488,9 @@
 			.message-identity-actions {
 				align-items: center;
 				display: flex;
-				flex: 0 0 auto;
+				flex: 0 1 auto;
+				flex-wrap: wrap;
+				max-width: 100%;
 				gap: 9px;
 			}
 
@@ -545,13 +547,11 @@
 				gap: 3px;
 				margin-left: 4px;
 
-				i {
-					font-style: normal;
-				}
-
-				.message-authentication-neutral {
-					color: currentColor;
-					opacity: 0.42;
+				span {
+					background: #8882;
+					border-radius: 5px;
+					font-size: 11px;
+					padding: 1px 4px;
 				}
 			}
 
@@ -855,7 +855,10 @@
 		&.plain {
 
 			white-space: pre-wrap;
-			font-family: var(--fontMono);
+			font-family: var(--fontSans);
+			line-height: 1.55;
+			max-width: 74ch;
+			overflow-wrap: anywhere;
 
 			pre {
 				margin: 0;
@@ -930,22 +933,20 @@
 				box-sizing: border-box;
 				flex-direction: column;
 				gap: 7px;
-				padding-left: 35px;
+				padding-left: 0;
 				width: 100%;
 			}
 
 			.message-fixed-button-toolbar {
-				flex-wrap: wrap;
+				flex-wrap: nowrap;
 				justify-content: flex-start;
 				width: 100%;
 
 				.btn {
 					min-height: 44px;
-				}
-
-				.message-primary-action {
-					padding-left: 16px;
-					padding-right: 16px;
+					min-width: 44px;
+					padding: 0 8px;
+					> span + span { display: none; }
 				}
 
 				.message-header-close {
@@ -1030,5 +1031,16 @@ html.rl-fullscreen {
 
 	.messageView {
 		border: 0;
+	}
+}
+
+@media screen and (min-width: @maxMobileWidth + 1px) and (max-width: 1150px) {
+	html.sm-msgView-side #V-MailMessageView .message-fixed-button-toolbar .btn {
+		min-width: 36px;
+		padding-inline: 6px;
+
+		> span + span {
+			display: none;
+		}
 	}
 }
