@@ -147,7 +147,11 @@ const
 					'p{font-size:12px;color:#526074}' +
 					'input[type=text]{width:100%;padding:9px;border:1px solid #aeb7c7;border-radius:7px;' +
 						'font:14px system-ui}' +
-					'@media(max-width:799px){input[type=text]{font-size:16px}}' +
+					'@media(max-width:799px){' +
+						':host{bottom:calc(8px + env(safe-area-inset-bottom))}' +
+						':host > button{height:44px}' +
+						'form{max-width:calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right))}' +
+						'input[type=text]{font-size:16px}}' +
 					'label input{margin-right:6px}.status{min-height:20px;margin:8px 0;color:#9b2c2c}' +
 					'.actions{display:flex;justify-content:flex-end;gap:8px}' +
 					'.cancel{background:white;color:#24324a;border:1px solid #aeb7c7}.ok{color:#276749}';
