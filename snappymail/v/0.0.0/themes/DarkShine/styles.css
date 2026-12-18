@@ -12,7 +12,7 @@
 
 	/* LOGIN */
 	--login-color: #eee;
-	--login-bg-color: rgba(0,0,0,0.5);
+	--login-bg-color: rgba(17,13,23,.84);
 	--login-box-shadow: 0px 2px 10px rgba(0,0,0,0.5);
 	--login-border: none;
 	--login-border-radius: 7px;
@@ -53,5 +53,29 @@
 }
 
 #rl-left {
-	background-image: linear-gradient(rgba(24, 14, 30, 0.56), rgba(24, 14, 30, 0.56));
+	background-image: linear-gradient(rgba(24, 14, 30, 0.74), rgba(24, 14, 30, 0.74));
+}
+
+#V-MailMessageList .btn-toolbar.hasChecked,
+.messageListItem .rowActions {
+	background: #f7f5fa;
+	color: #32263f;
+}
+
+.messageListItem .rowActions {
+	box-shadow: 0 1px 6px #25153340;
+}
+
+.messageItemHeader .message-authentication .iconcolor-green {
+	color: #135e39;
+}
+
+.messageItemHeader .messageAssignedTags span {
+	background: #e6dfef;
+	color: #432959;
+}
+
+#V-PopupsCompose .squire-toolbar {
+	background: #f4f1f7;
+	color: #352944;
 }

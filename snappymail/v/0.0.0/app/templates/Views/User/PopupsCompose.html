@@ -8,6 +8,7 @@
 		<span class="hide-mobile" data-i18n="GLOBAL/SAVE"></span>
 	</a>
 
+	<a class="btn fontastic" id="composeUploadButton" data-bind="visible: addAttachmentEnabled()" data-i18n="[title]COMPOSE/ATTACH_FILES">📎</a>
 	<a class="btn btn-danger button-delete fontastic" data-i18n="[title]GLOBAL/DELETE" data-bind="command: deleteCommand">🗑</a>
 	<span class="saved-text hide-mobile" data-bind="text: savedTimeText"></span>
 
@@ -71,9 +72,9 @@
 		<table>
 			<tr>
 				<td data-i18n="GLOBAL/FROM"></td>
-				<td>
+				<td class="identity-field">
 					<!-- ko if: allowIdentities -->
-					<input type="text" data-bind="textInput: from" style="width:calc(100% - 2em)">
+					<input type="text" data-bind="textInput: from">
 					<!-- /ko -->
 					<span class="e-identity" data-bind="hidden: allowIdentities, text: from"></span>
 					<!-- ko if: 1 < identitiesOptions().length -->
@@ -124,18 +125,9 @@
 		</table>
 		<div class="alert alert-warning g-ui-user-select-none" role="status" data-icon="⚠"
 			data-bind="visible: plaintextNotice, text: plaintextNotice"></div>
-		<div style="display:flex">
-			<div class="btn-group" style="flex-grow:1"></div>
-				<div class="btn-group">
-					<a class="btn fontastic" style="padding-left: 10px; padding-right: 10px;" id="composeUploadButton"
-					data-bind="visible: addAttachmentEnabled()" data-i18n="[title]COMPOSE/ATTACH_FILES">
-					📎
-				</a>
-			</div>
-		</div>
 	</div>
 
-	<div class="tabs">
+	<div class="tabs" data-bind="css: {'with-mailvelope': canMailvelope}">
 		<input type="radio" name="tabs" value="body" id="tab-body" data-bind="checked: viewArea">
 		<label for="tab-body"
 			role="tab"
@@ -145,7 +137,7 @@
 			<i class="icon-file-text"></i>
 			<span data-i18n="GLOBAL/TEXT"></span>
 		</label>
-		<div class="tab-content" role="tabpanel" aria-hidden="false" style="grid-column-end:4">
+		<div class="tab-content" role="tabpanel" aria-hidden="false">
 			<div class="textAreaParent" data-bind="initDom: editorArea, attr:{spellcheck:allowSpellcheck()?'true':'false'}"></div>
 		</div>
 
@@ -162,7 +154,7 @@
 			<i data-bind="css: { 'icon-attachment': !attachmentsInProcessCount(), 'icon-spinner': attachmentsInProcessCount()}"></i>
 			<span data-i18n="GLOBAL/ATTACHMENTS"></span>
 		</label>
-		<div class="tab-content attachmentAreaParent" role="tabpanel" aria-hidden="true" style="grid-column-end:4">
+		<div class="tab-content attachmentAreaParent" role="tabpanel" aria-hidden="true">
 			<div class="b-attachment-place" data-bind="visible: addAttachmentEnabled() && dragAndDropVisible(), css: {dragAndDropOver: dragAndDropOver}"
 				data-i18n="COMPOSE/ATTACH_DROP_FILES_DESC"></div>
 			<ul class="attachmentList" data-bind="foreach: attachments">
@@ -193,6 +185,6 @@
 			<i class="mailvelope-icon"></i>
 			<span>Mailvelope</span>
 		</label>
-		<div class="tab-content textAreaParent" id="mailvelope-editor" role="tabpanel" aria-hidden="true" style="grid-column-end:4" data-bind="visible: canMailvelope"></div>
+		<div class="tab-content textAreaParent" id="mailvelope-editor" role="tabpanel" aria-hidden="true" data-bind="visible: canMailvelope"></div>
 	</div>
 </div>

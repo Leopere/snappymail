@@ -776,7 +776,7 @@ html:not(.sm-msgView-bottom):not(.sm-msgView-side) .message-selected #V-MailMess
 	.messageSnippet {
 		flex: 1 0 100%;
 		min-width: 0;
-		opacity: .76;
+		opacity: .86;
 		order: 3;
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -819,7 +819,11 @@ html:not(.sm-msgView-bottom):not(.sm-msgView-side) .message-selected #V-MailMess
 
 			.subjectParent {
 				box-sizing: border-box;
-				padding-inline-end: 150px;
+				mask-image: linear-gradient(to right, #000 calc(100% - 195px), transparent calc(100% - 155px));
+
+				&:dir(rtl) {
+					mask-image: linear-gradient(to left, #000 calc(100% - 195px), transparent calc(100% - 155px));
+				}
 			}
 		}
 

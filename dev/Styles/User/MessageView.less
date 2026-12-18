@@ -407,7 +407,7 @@
 
 	.messageTags {
 		display: flex;
-		margin-top: 8px;
+		margin-block: 14px 4px;
 	}
 
 	.messageAssignedTags {
@@ -417,7 +417,7 @@
 		gap: 5px;
 
 		span {
-			background: #8882;
+			background: #80808024;
 			border: 1px solid #8884;
 			border-radius: 6px;
 			font-size: 12px;
@@ -548,7 +548,7 @@
 				margin-left: 4px;
 
 				span {
-					background: #8882;
+					background: #80808024;
 					border-radius: 5px;
 					font-size: 11px;
 					padding: 1px 4px;
@@ -994,6 +994,14 @@ html:not(.sm-msgView-bottom):not(.sm-msgView-side) {
 }
 
 @media screen and (max-width: 1400px) {
+	html.sm-msgView-side .message-selected #V-SystemDropDown .accountPlace {
+		display: none;
+	}
+
+	html.sm-msgView-side .messageItemHeader .subjectParent {
+		padding-inline-end: 64px;
+	}
+
 	html.sm-msgView-side #V-MailMessageView .top-toolbar {
 		display: none;
 	}

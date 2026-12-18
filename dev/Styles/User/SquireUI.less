@@ -1,10 +1,11 @@
 
 .squire-toolbar {
-	border-bottom: 1px solid #b6b6b6;
+	background: var(--panel-bg-clr, #f1f5f9);
+	border-block: 1px solid var(--border-color, #ccd5df);
 	min-height: 28px;
 	overflow-x: auto;
 	overflow-y: hidden;
-	padding: 2px;
+	padding: 6px;
 	position: relative;
 	white-space: nowrap;
 }
@@ -17,8 +18,24 @@
 	width: 40px;
 }
 
+#V-PopupsCompose .squire-toolbar {
+	.btn {
+		border-radius: 6px;
+		box-shadow: none;
+		box-sizing: border-box;
+		height: 34px;
+		vertical-align: middle;
+	}
+
+	button.btn:not(.active):not(:hover):not(:focus-visible) {
+		background: transparent;
+		border-color: transparent;
+		color: inherit;
+	}
+}
+
 .squire-toolbar select {
-	font-size: 85%;
+	font-size: 92%;
 	padding: 4px 1.5em 4px 6px;
 	text-align: var(--left, left);
 	vertical-align: middle;
@@ -255,8 +272,12 @@ Secondly, we can't rely on MUA's what to do with :empty
 			padding-inline: 6px;
 		}
 
-		select[data-action="fontSize"] {
-			width: 7em;
+		select.btn {
+			appearance: auto;
+			background-color: var(--input-bg-clr, white);
+			border: 1px solid var(--input-border-clr, #ccd5df);
+			color: var(--input-clr, #263849);
+			width: 8em;
 		}
 	}
 }
