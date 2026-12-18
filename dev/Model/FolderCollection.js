@@ -49,6 +49,15 @@ const
 		Archive: 0
 	},
 
+	// Unflagged top-level names are visual hints only, never filing destinations.
+	canonicalTypes = {
+		sent: FolderType.Sent,
+		drafts: FolderType.Drafts,
+		junk: FolderType.Junk,
+		trash: FolderType.Trash,
+		archive: FolderType.Archive
+	},
+
 	kolabTypes = {
 		configuration: 'CONFIGURATION',
 		event: 'CALENDAR',
@@ -475,14 +484,14 @@ export class FolderModel extends AbstractModel {
 				if ('Snoozed' === this.fullName) {
 					return '◷';
 				}
-				switch (this.type())
+				switch (this.type() || canonicalTypes[this.fullName.toLowerCase()])
 				{
-					case 1: return '📥'; // FolderType.Inbox
-					case 2: return '📧'; // FolderType.Sent icon-paper-plane
-					case 3: return '\uE106'; // FolderType.Drafts
-					case 4: return '⚠'; // FolderType.Junk
-					case 5: return '🗑'; // FolderType.Trash
-					case 6: return '🗄'; // FolderType.Archive / Done
+					case FolderType.Inbox: return '📥';
+					case FolderType.Sent: return '📧';
+					case FolderType.Drafts: return '\uE106';
+					case FolderType.Junk: return '⚠';
+					case FolderType.Trash: return '🗑';
+					case FolderType.Archive: return '🗄';
 				}
 				return null;
 			},
