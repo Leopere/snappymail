@@ -86,7 +86,7 @@ assert(confirmStart >= 0 && confirmEnd > confirmStart, 'Locate the production pl
 const confirmSource = compose.slice(confirmStart, confirmEnd);
 const popupCalls = [];
 const confirmFactory = vm.runInNewContext(`
-	(function (sendMessage) {
+	(function (sendMessage, sSentFolder, sendError) {
 		${confirmSource}
 		return confirmPlaintextSend;
 	})
@@ -98,7 +98,7 @@ const confirmFactory = vm.runInNewContext(`
 
 {
 	const sent = [];
-	const view = { plaintextFallbackPending: true, sending: observable(true) };
+	const view = { canUnlockVault: () => false, plaintextFallbackPending: true, sending: observable(true) };
 	const params = { to: recipientFields.to, cc: recipientFields.cc, bcc: recipientFields.bcc, plain: 'confirm me' };
 	confirmFactory.call(view, value => sent.push(value))(params);
 	assert.equal(sent.length, 0, 'Opening confirmation must not send mail.');
@@ -108,6 +108,34 @@ const confirmFactory = vm.runInNewContext(`
 	assert.equal(view.sending(), false, 'Cancel must unlock compose.');
 	popupCalls[0].params[1]();
 	assert.deepEqual(sent, [params], 'Explicit approval must send the exact whole plaintext request.');
+}
+
+{
+	const sent = [], plaintext = { plain: 'confirm me' }, encrypted = { encrypted: 'protected' };
+	let unlock, approvePlaintext;
+	const view = {
+		plaintextFallbackPending: true,
+		plaintextNotice: observable('locked'),
+		canUnlockVault: () => true,
+		promptVaultUnlock: (primary, alternative) => {
+			unlock = primary;
+			approvePlaintext = alternative;
+		},
+		getMessageRequestParams: async folder => {
+			assert.equal(folder, 'Sent');
+			view.plaintextFallbackPending = false;
+			return encrypted;
+		}
+	};
+	const confirm = confirmFactory.call(view, value => sent.push(value), 'Sent', assert.fail);
+	confirm(plaintext);
+	assert.deepEqual(sent, [], 'A locked vault must wait for a choice.');
+	await unlock();
+	assert.deepEqual(sent, [encrypted], 'Unlock must rebuild the request before sending.');
+	view.plaintextFallbackPending = true;
+	confirm(plaintext);
+	approvePlaintext();
+	assert.deepEqual(sent, [encrypted, plaintext], 'Only explicit plaintext approval may reuse the original request.');
 }
 
 console.log('Same-domain automatic OpenPGP plaintext fallback checks passed');

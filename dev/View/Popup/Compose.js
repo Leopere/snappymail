@@ -320,6 +320,9 @@ export class ComposePopupView extends AbstractViewPopup {
 		OpenPGPUserStore.privateKeys.subscribe(this.syncOpenPgpPolicyFromKeyring);
 
 		addComputablesTo(this, {
+			canUnlockVault: () => 'locked' === OpenPGPUserStore.vaultState()
+				&& OpenPGPUserStore.hasPublicKeyForEmails(this.messageRecipients()),
+
 			sendButtonSuccess: () => !this.sendError() && !this.sendSuccessButSaveError(),
 
 			savedTimeText: () =>
@@ -589,6 +592,14 @@ export class ComposePopupView extends AbstractViewPopup {
 					const confirmPlaintextSend = params => {
 						if (!this.plaintextFallbackPending) {
 							sendMessage(params);
+							return;
+						}
+						if (this.canUnlockVault()) {
+							this.plaintextNotice('');
+							this.promptVaultUnlock(
+								() => this.getMessageRequestParams(sSentFolder).then(confirmPlaintextSend).catch(sendError),
+								() => sendMessage(params)
+							);
 							return;
 						}
 						showScreenPopup(AskPopupView, [
@@ -1469,6 +1480,32 @@ export class ComposePopupView extends AbstractViewPopup {
 
 	messageRecipients() {
 		return emailsFromAddressFields([this.to(), this.cc(), this.bcc()]);
+	}
+
+	promptVaultUnlock(sendEncrypted, sendPlaintext) {
+		showScreenPopup(AskPopupView, [
+			i18n('COMPOSE/VAULT_PROMPT'),
+			sendEncrypted,
+			() => this.sending(false),
+			true, 1,
+			i18n(sendEncrypted ? 'COMPOSE/VAULT_SEND' : 'COMPOSE/VAULT_UNLOCK'),
+			i18n('GLOBAL/CANCEL'),
+			{
+				label: sendPlaintext && i18n('COMPOSE/OPENPGP_SEND_PLAINTEXT', null, 'Send plaintext'),
+				action: sendPlaintext,
+				passwordLabel: i18n('COMPOSE/VAULT_PASSWORD'),
+				invalid: i18n('COMPOSE/VAULT_INVALID'),
+				failure: i18n('COMPOSE/VAULT_FAILURE'),
+				validatePassword: async password => {
+					if (!await OpenPGPUserStore.unlockVault(password)) {
+						return false;
+					}
+					this.plaintextNotice('');
+					this.syncAutomaticOpenPgpPolicy();
+					return true;
+				}
+			}
+		]);
 	}
 
 	automaticOpenPgpState() {

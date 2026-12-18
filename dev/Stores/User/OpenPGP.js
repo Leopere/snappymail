@@ -455,6 +455,7 @@ export const OpenPGPUserStore = new class {
 	}
 
 	async persistVault(vault, publicKey) {
+		publicKey = publicKey.trim();
 		await validateMailboxPublicKey(publicKey, this.vaultEmail);
 		const expectedRevision = this.vaultRecord()?.revision || 0,
 			response = await Remote.post('PgpClientVaultPut', null, {
@@ -661,6 +662,27 @@ export const OpenPGPUserStore = new class {
 			transport.publicKey = '';
 			response = null;
 		}
+	}
+
+	async unlockVault(password) {
+		const record = this.vaultRecord();
+		if (!password || !record || 'locked' !== this.vaultState()) {
+			return false;
+		}
+		// A mistyped password here must never trigger login recovery or WKD withdrawal.
+		const unlocked = await OpenPgpClientVault.unlockWithPassword(this.vaultEmail, record.vault, password)
+			.catch(() => null);
+		if (!unlocked || record !== this.vaultRecord()) {
+			return false;
+		}
+		await this.loadVaultPayload(unlocked.payload, unlocked.vaultKey, record.publicKey);
+		await OpenPgpClientVault.rememberOnDevice(this.vaultEmail, unlocked.vaultKey).catch(() => false);
+		try {
+			await navigator.storage?.persist?.();
+		} catch {
+			// Storage persistence is optional in private browsing.
+		}
+		return true;
 	}
 
 	async autoStartVault(loginPassword = '', record = this.vaultRecord(), legacyMigrationCapability = '') {

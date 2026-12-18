@@ -123,8 +123,13 @@
 				</td>
 			</tr>
 		</table>
-		<div class="alert alert-warning g-ui-user-select-none" role="status" data-icon="⚠"
+		<div class="alert alert-warning" role="status" data-icon="⚠"
 			data-bind="visible: plaintextNotice, text: plaintextNotice"></div>
+		<div class="alert alert-warning g-ui-user-select-none" role="status" data-icon="⚠"
+			data-bind="visible: canUnlockVault">
+			<span data-i18n="COMPOSE/VAULT_LOCKED"></span>
+			<button type="button" class="btn" data-bind="click: () => promptVaultUnlock()" data-i18n="COMPOSE/VAULT_UNLOCK"></button>
+		</div>
 	</div>
 
 	<div class="tabs" data-bind="css: {'with-mailvelope': canMailvelope}">

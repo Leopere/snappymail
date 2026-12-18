@@ -9,6 +9,10 @@ export class AskPopupView extends AbstractViewPopup {
 
 		addObservablesTo(this, {
 			askDesc: '',
+			busy: false,
+			passwordError: '',
+			passwordLabel: '',
+			alternative: '',
 			yesButton: '',
 			noButton: '',
 			username: '',
@@ -25,13 +29,46 @@ export class AskPopupView extends AbstractViewPopup {
 		this.focusOnShow = true;
 	}
 
-	yesClick() {
+	async yesClick() {
+		if (this.busy()) {
+			return;
+		}
+		if (this.options.validatePassword) {
+			this.busy(true);
+			this.passwordError('');
+			try {
+				if (!await this.options.validatePassword(this.passphrase())) {
+					this.passwordError(this.options.invalid);
+				}
+			} catch {
+				this.passwordError(this.options.failure);
+			} finally {
+				this.busy(false);
+				this.passphrase('');
+			}
+			if (this.passwordError()) {
+				this.querySelector('input[type=password]').focus();
+				return;
+			}
+		}
 		this.close();
 
 		isFunction(this.fYesAction) && this.fYesAction(this);
 	}
 
+	alternativeClick() {
+		if (!this.busy()) {
+			this.passphrase('');
+			this.close();
+			this.options.action();
+		}
+	}
+
 	noClick() {
+		if (this.busy()) {
+			return;
+		}
+		this.passphrase('');
 		this.close();
 
 		isFunction(this.fNoAction) && this.fNoAction(this);
@@ -44,7 +81,12 @@ export class AskPopupView extends AbstractViewPopup {
 	 * @param {boolean=} focusOnShow = true
 	 * @returns {void}
 	 */
-	onShow(sAskDesc, fYesFunc = null, fNoFunc = null, focusOnShow = true, ask = 0, btnText = '', noBtnText = '') {
+	onShow(sAskDesc, fYesFunc = null, fNoFunc = null, focusOnShow = true,
+		ask = 0, btnText = '', noBtnText = '', options = {}) {
+		this.options = options;
+		this.passwordLabel(options.passwordLabel || i18n('GLOBAL/PASSWORD'));
+		this.passwordError('');
+		this.alternative(options.label || '');
 		this.askDesc(sAskDesc || '');
 		this.askUsername(ask & 2);
 		this.askPass(ask & 1);
@@ -65,6 +107,11 @@ export class AskPopupView extends AbstractViewPopup {
 		this.focusOnShow && this.querySelector(this.focusOnShow).focus();
 	}
 
+	afterHide() {
+		this.options = {};
+		this.fYesAction = this.fNoAction = null;
+	}
+
 	onClose() {
 		this.noClick();
 		return false;
@@ -73,6 +120,9 @@ export class AskPopupView extends AbstractViewPopup {
 	onBuild() {
 //		shortcuts.add('tab', 'shift', 'Ask', () => {
 		shortcuts.add('tab,arrowright,arrowleft', '', 'Ask', () => {
+			if (this.alternative()) {
+				return;
+			}
 			let yes = this.querySelector('.buttonYes'),
 				no = this.querySelector('.buttonNo');
 			if (yes.matches(':focus')) {
