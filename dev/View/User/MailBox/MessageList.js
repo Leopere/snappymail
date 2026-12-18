@@ -171,6 +171,7 @@ export class MailMessageList extends AbstractViewRight {
 		addComputablesTo(this, {
 			sortSupported: () => FolderUserStore.hasCapability('SORT') && !MessagelistUserStore.threadUid(),
 
+			unreadOnly: () => 'unseen' === MessagelistUserStore.listSearch(),
 			messageListSearchDesc: () => {
 				const value = MessagelistUserStore().search;
 				return value ? i18n('MESSAGE_LIST/SEARCH_RESULT_FOR', { SEARCH: value }) : ''
@@ -667,6 +668,10 @@ export class MailMessageList extends AbstractViewRight {
 
 	composeClick() {
 		showMessageComposer();
+	}
+
+	showUnread() {
+		MessagelistUserStore.mainSearch('unseen');
 	}
 
 	cancelSearch() {

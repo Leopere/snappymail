@@ -7,7 +7,7 @@
 		<i class="icon-refresh"></i>
 	</a>
 	<button type="button" class="btn selectionCount onCheckedShow" data-bind="click: clearSelection, attr: {title: clearSelectionText, 'aria-label': clearSelectionText}">
-		<span data-bind="text: messageList.selectedCount()"></span> selected ×
+		<span data-bind="text: messageList.selectedCount()"></span><span class="hide-mobile"> selected</span> ×
 	</button>
 	<a href="#" tabindex="-1" class="btn onCheckedShow" data-bind="command: moveCommand" data-i18n="[title]GLOBAL/MOVE_TO">
 		<i class="icon-copy visible-on-ctrl-btn"></i>
@@ -127,6 +127,10 @@
 <div class="messageList g-ui-user-select-none" data-bind="css: {'hideMessageListCheckbox': !useCheckboxesInList(), 'mobileSelectionMode': messageList.hasChecked }">
 	<div class="second-toolbar thm-message-list-top-toolbar">
 		<i class="checkboxCheckAll fontastic" title="Select all messages" aria-label="Select all messages" data-bind="text: checkAll() ? (isIncompleteChecked() ? '▣' : '☑') : '☐'"></i>
+		<div class="mailFilter" role="group" aria-label="Show messages">
+			<button type="button" data-bind="click: cancelSearch, attr: {'aria-pressed': !unreadOnly() ? 'true' : 'false'}">All</button>
+			<button type="button" data-bind="click: showUnread, attr: {'aria-pressed': unreadOnly() ? 'true' : 'false'}">Unread</button>
+		</div>
 		<div class="search-input-wrp">
 			<input type="search" class="inputSearch" tabindex="-1" placeholder="Search" autocorrect="off" autocapitalize="off" data-i18n="[placeholder]GLOBAL/SEARCH" data-bind="textInput: inputSearch, hasfocus: focusSearch">
 			<a class="closeSearch" data-i18n="[title]GLOBAL/CANCEL" data-bind="click: cancelSearch, visible: messageListSearchDesc()">×</a>

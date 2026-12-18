@@ -47,4 +47,7 @@ const classifier = gulp.series(
 	gulp.parallel(classifierSourceCopy, classifierDistCopy)
 );
 
-exports.vendors = gulp.parallel(fontastic, classifier);
+const inter = () => gulp.src('vendors/inter/*', { encoding: false })
+	.pipe(gulp.dest(config.paths.staticCSS + 'fonts'));
+
+exports.vendors = gulp.parallel(fontastic, classifier, inter);

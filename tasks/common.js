@@ -6,4 +6,4 @@ const { config } = require('./config');
 exports.del = (dir) => del(dir);
 
 // JavaScript is rebuilt by tasks/js.js, which preserves the active minified bundle.
-exports.cleanStatic = () => del(config.paths.staticCSS);
+exports.cleanStatic = () => del([config.paths.staticCSS + '*', '!' + config.paths.staticCSS + 'fonts']);

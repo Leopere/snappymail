@@ -1,0 +1,78 @@
+:root {
+  /* Brand colours (brand guide) */
+  --color-brand-red: #c8201e;      /* Primary action, error tone */
+  --color-brand-red-2: #a81c1e;    /* Action hover */
+  --color-brand-blue: #1e7fd6;     /* Large text and accents only (4.15:1 on white) */
+  --color-brand-ink: #0e1a2b;
+  --color-brand-slate: #1c2c44;
+
+  /* Roles used by every screen (Paper tokens) */
+  --color-ink: #0e1a2b;            /* Headings, values, body emphasis */
+  --color-slate: #475569;          /* Supporting text (7.6:1 on white) */
+  --color-muted: #536277;          /* Labels and captions (6.3:1 on white) */
+  --color-steel: #738298;          /* Checkbox, radio and card outlines (3.9:1 on white) */
+  --color-field: #748195;          /* Text field border (3.95:1 on white) */
+  --color-line: #d8dee8;           /* Dividers */
+  --color-link: #1769b8;           /* Links and small blue text (5.6:1 on white) */
+  --color-action: #c8201e;         /* The one primary action */
+  --color-hover: #a81c1e;
+  --color-focus: #005fcc;          /* Keyboard focus only */
+  --color-surface: #ffffff;
+  --color-ground: #f4f7fa;         /* Reference panels, drop zones, step rail */
+  --color-wash: #eaf3fe;           /* Tonal buttons and icon circles */
+  --color-selected: #f1f7ff;       /* Selected choice card */
+  --color-disabled: #e5eaf0;       /* Unavailable primary action */
+  --color-segment: #e9eef4;        /* Segmented control track */
+  --color-step: #95a5b7;           /* Future step outline */
+  --color-success: #146441;        /* Done, saved, verified (7.1:1 on white) */
+  --color-success-wash: #e6f5ed;
+  --color-warning: #7a5200;
+  --color-warning-wash: #fff7dc;
+  --color-error: #b01c1a;
+  --color-error-wash: #fdecec;
+  --color-test: #fff3c4;           /* Test-mode banner */
+  --color-test-ink: #3b2a00;
+
+  /* Type: Inter, self-hosted */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-title: 2.5rem;            /* 40 px page title */
+  --text-compact: 2rem;            /* 32 px page title on phones */
+  --text-amount: 2.875rem;         /* 46 px hero amount */
+  --text-section: 1.375rem;        /* 22 px section heading */
+  --text-body: 1.125rem;           /* 18 px reading size */
+  --text-row: 1.0625rem;           /* 17 px line items and primary buttons */
+  --text-control: 1rem;            /* 16 px labels, links, inputs */
+  --text-status: 0.9375rem;        /* 15 px status lines */
+  --text-caption: 0.875rem;        /* 14 px captions */
+  --leading-title: 1.15;
+  --leading-body: 1.6;
+  --leading-control: 1.5;
+  --tracking-title: -0.044em;
+  --tracking-tight: -0.016em;
+  --font-weight-regular: 400;
+  --font-weight-medium: 560;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-title: 720;
+
+  /* Shape and space */
+  --radius-field: 8px;
+  --radius-check: 6px;
+  --radius-panel: 16px;
+  --radius-reference: 20px;
+  --radius-rail: 24px;
+  --radius-pill: 999px;
+  --container-page: 72rem;         /* 1152 px grid, 20 px gutters: 1112 px of content */
+  --spacing-gutter: 20px;
+  --spacing-unit: 8px;
+  --target-min: 44px;              /* Smallest tap target */
+  --field-min: 48px;
+  --button-min: 52px;
+  --opacity-inactive: 50%;
+  --shadow-page: 0 1px 4px rgba(16, 37, 69, .09), 0 0 0 1px rgba(16, 37, 69, .07);
+  --shadow-raised: 0 12px 28px rgba(15, 23, 42, .14);
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --layout-stack: 820px;           /* Below this frame width, columns stack */
+}
