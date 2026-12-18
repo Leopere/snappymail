@@ -102,12 +102,19 @@ body#rl-app {
 	letter-spacing: 0;
 }
 
-#rl-left {
+#rl-left:where(:not([hidden])) {
+	display: flex;
+	flex-direction: column;
 	background: linear-gradient(180deg, var(--brand-theme-color), var(--brand-slate));
 	box-shadow: 12px 0 30px rgba(14, 26, 43, 0.18);
 }
 
+#rl-left > #V-MailFolderList {
+	min-height: 0;
+}
+
 #rl-left::before {
+	flex-shrink: 0;
 	background: url("images/logo.svg") left center / contain no-repeat;
 	content: "";
 	display: block;
@@ -137,8 +144,8 @@ body#rl-app {
 }
 
 #rl-left .buttonCompose {
-	margin: 0 8px 12px;
-	width: calc(100% - 16px);
+	margin: 0;
+	width: 100%;
 }
 
 #V-MailMessageList .buttonCompose {
@@ -205,6 +212,10 @@ html.rl-left-panel-disabled #rl-left::before {
 
 #rl-right {
 	background: transparent;
+}
+
+#V-Login {
+	width: calc(100% - 32px);
 }
 
 .LoginView .descWrapper {

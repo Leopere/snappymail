@@ -66,11 +66,25 @@
 
 	header {
 
-		background-color: rgba(0,0,0,0.8);
-		color: #fff;
+		background: var(--panel-bg-clr, #f1f5f9);
+		border-bottom: 1px solid var(--dialog-border-clr, #ccd5df);
+		color: var(--dialog-clr, #263849);
+
+		.btn:not(.btn-success):not(.btn-danger):not(.btn-warning) {
+			background: transparent;
+			border-color: transparent;
+			box-shadow: none;
+			color: inherit;
+			text-shadow: none;
+
+			&:hover, &:focus {
+				background: rgba(128,128,128,.16);
+			}
+		}
 
 		.close, .minimize-custom {
-			border-color: #eee;
+			border-color: currentColor;
+			color: inherit;
 			float: none;
 			font-size: 171%;
 			opacity: 1;
@@ -94,7 +108,7 @@
 	.b-header {
 
 		padding: 10px;
-		background-color: rgba(128,128,128,0.2);;
+		background-color: rgba(128,128,128,.08);
 
 		table {
 			border-collapse: collapse;

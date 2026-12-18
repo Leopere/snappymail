@@ -546,7 +546,7 @@ MessagelistUserStore.setAction = (sFolderFullName, iSetAction, messages) => {
 				conversationUids(oMessage);
 				unreadDelta -= unseen.size;
 				oMessage.isUnseen() && oMessage.flags.push('\\seen');
-				oMessage.threadUnseen.removeAll();
+				oMessage.threadUnseen([]);
 			}
 		});
 	} else if (iSetAction == MessageSetAction.UnsetSeen) {

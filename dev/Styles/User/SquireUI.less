@@ -115,7 +115,7 @@
 	}
 
 	#V-PopupsCompose .squire-mode-plain:not(.CompactComposer) > .squire-toolbar.btn-toolbar {
-		> .btn-group {
+		> .btn-group:not(#squire-toolgroup-mode) {
 			display: none;
 		}
 
@@ -236,4 +236,27 @@ Secondly, we can't rely on MUA's what to do with :empty
 .squire-mode-source .squire-plain,
 .squire-mode-plain .squire-plain {
 	display: block;
+}
+
+@media screen and (min-width: @maxMobileWidth + 1px) {
+	#V-PopupsCompose .squire-toolbar.btn-toolbar {
+		display: flex;
+		flex: none;
+		flex-wrap: wrap;
+		gap: 4px;
+		padding: 5px;
+
+		.btn-group {
+			gap: 2px;
+		}
+
+		.btn {
+			min-width: 32px;
+			padding-inline: 6px;
+		}
+
+		select[data-action="fontSize"] {
+			width: 7em;
+		}
+	}
 }

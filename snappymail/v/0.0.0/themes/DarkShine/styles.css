@@ -51,3 +51,7 @@
     background-image: linear-gradient(to bottom, #f4f4f4, #dfdfdf) !important;
     background-repeat: repeat-x !important;
 }
+
+#rl-left {
+	background-image: linear-gradient(rgba(24, 14, 30, 0.56), rgba(24, 14, 30, 0.56));
+}

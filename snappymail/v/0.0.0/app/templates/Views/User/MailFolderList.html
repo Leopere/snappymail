@@ -5,7 +5,10 @@
 			<i class="fontastic compose-plus">&#xE100;</i>
 			<span class="buttonComposeText" data-i18n="FOLDER_LIST/BUTTON_NEW_MESSAGE"></span>
 		</a>
-		<a class="btn buttonContacts fontastic" data-bind="visible: allowContacts, click: contactsClick" data-i18n="[title]GLOBAL/CONTACTS">📇</a>
+		<a class="btn buttonContacts" data-bind="visible: allowContacts, click: contactsClick" data-i18n="[title]GLOBAL/CONTACTS">
+			<i class="fontastic">📇</i>
+			<span data-i18n="GLOBAL/CONTACTS"></span>
+		</a>
 	</div>
 	<div class="b-content">
 		<ul class="b-folders-system b-folders-inbox" data-bind="foreach: inboxFolders">

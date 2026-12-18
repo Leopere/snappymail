@@ -652,6 +652,10 @@ html:not(.sm-msgView-bottom):not(.sm-msgView-side) .message-selected #V-MailMess
 }
 
 @media screen and (min-width: @maxMobileWidth + 1px) {
+	#V-MailMessageList .btn-toolbar .btn {
+		padding-inline: 8px;
+	}
+
 	.messageList {
 		.listDragOver {
 			transition: all 400ms ease;
@@ -665,6 +669,10 @@ html:not(.sm-msgView-bottom):not(.sm-msgView-side) .message-selected #V-MailMess
 		.checkboxMessage {
 			display: none;
 		}
+	}
+
+	.sm-msgView-side #V-MailMessageView {
+		flex-basis: 0;
 	}
 
 	.sm-msgView-side #V-MailMessageList {

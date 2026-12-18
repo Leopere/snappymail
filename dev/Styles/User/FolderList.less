@@ -42,8 +42,26 @@
 			transparent 75%, transparent);
 	}
 
-	.b-toolbar {
-		color: #fff;
+	.buttonContacts {
+		align-items: center;
+		display: flex;
+		gap: 8px;
+		padding: 0 14px;
+		width: 100%;
+	}
+
+	.buttonContacts, .b-footer .btn {
+		background: transparent;
+		border-color: transparent;
+		box-shadow: none;
+		color: var(--folders-color, #fff);
+		min-height: 38px;
+		text-shadow: none;
+
+		&:hover, &:focus {
+			background: var(--folders-focused-bg-color, #333);
+			color: var(--folders-focused-color, #eee);
+		}
 	}
 
 	.panelRestore {
@@ -215,11 +233,10 @@
 }
 
 #rl-left .buttonCompose {
-	max-height: 2em;
-	max-width: fit-content;
+	box-sizing: border-box;
 	overflow: hidden;
 	text-overflow: ellipsis;
-	width: calc(100% - 48px);
+	width: 100%;
 }
 
 html.rl-left-panel-disabled {
