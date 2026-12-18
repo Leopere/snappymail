@@ -282,6 +282,11 @@ class ServiceActions
 				$this->oActions->IsAdminLoggined();
 			}
 
+			if (isset($_SERVER['HTTP_X_SM_ACCOUNT'])
+				&& $_SERVER['HTTP_X_SM_ACCOUNT'] !== $this->oActions->getAccountFromToken()->Hash()) {
+				throw new Exceptions\ClientException(Notifications::InvalidToken);
+			}
+
 			$sMethodName = 'Do'.$sAction;
 
 			$this->oActions->logWrite('Action: '.$sMethodName, \LOG_INFO, 'JSON');
@@ -328,6 +333,7 @@ class ServiceActions
 
 		$durationMs = (int) \round(1000 * (\microtime(true) - $requestStartedAt));
 		if (!\headers_sent()) {
+			$this->oHttp->ServerNoCache();
 			\header('Server-Timing: snappymail;dur=' . $durationMs);
 		}
 		if (1000 <= $durationMs) {

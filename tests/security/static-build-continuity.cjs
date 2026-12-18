@@ -6,6 +6,8 @@ const { assets: classifierAssets } = require('../../scripts/fetch-email-classifi
 
 const root = path.resolve(__dirname, '../..');
 const bundles = [
+	'snappymail/v/0.0.0/static/js/min/serviceworker.min.js',
+	'snappymail/v/0.0.0/static/images/launch.png',
 	'snappymail/v/0.0.0/static/css/fonts/inter-latin-wght-normal.woff2',
 	'snappymail/v/0.0.0/static/js/min/boot.min.js',
 	'snappymail/v/0.0.0/static/js/min/libs.min.js',

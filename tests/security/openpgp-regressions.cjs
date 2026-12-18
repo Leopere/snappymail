@@ -482,7 +482,7 @@ assert(
 		&& boot.includes('retry = (request, attempts = 4)')
 		&& boot.includes('wait(150).then(() => retry(request, attempts - 1))')
 		&& boot.includes('return retry(request);')
-		&& boot.includes('.then(loadAppData)'),
+		&& boot.includes('loadAppData()') && !boot.includes('.then(loadAppData)'),
 	'Browser bootstrap must bound and retry AppData instead of leaving the login spinner indefinitely on a stalled request.'
 );
 

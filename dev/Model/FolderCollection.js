@@ -1,3 +1,4 @@
+import { mailKey, readMail, saveMail } from 'Storage/Mail';
 import { AbstractCollectionModel } from 'Model/AbstractCollection';
 
 import { UNUSED_OPTION_VALUE } from 'Common/Consts';
@@ -107,18 +108,35 @@ export const
 	/**
 	 * @param {?Function} fCallback
 	 */
-	loadFolders = fCallback => {
-//		clearTimeout(this.foldersTimeout);
+	loadFolders = (fCallback, startup = false) => {
+		const key = mailKey('folders'),
+			apply = data => {
+				clearCache();
+				FolderCollectionModel.reviveFromJson(data.Result)?.storeIt();
+				const current = FolderUserStore.currentFolderFullName();
+				if (current) {
+					FolderUserStore.currentFolder(getFolderFromCacheList(current));
+				}
+				fCallback?.(true);
+				fCallback = null;
+			};
+		let pending = true;
+		if (startup) {
+			readMail(key).then(data => pending && data && apply(data));
+		}
 		Remote.abort('Folders')
 			.post('Folders', FolderUserStore.foldersLoading)
 			.then(data => {
-				clearCache();
-				FolderCollectionModel.reviveFromJson(data.Result)?.storeIt();
-				fCallback?.(true);
-				// Repeat every 15 minutes?
-//				this.foldersTimeout = setTimeout(loadFolders, 900000);
+				pending = false;
+				saveMail(key, data);
+				apply(data);
 			})
-			.catch(e => fCallback && setTimeout(fCallback, 1, false, e));
+			.catch(e => {
+				pending = false;
+				if (fCallback) {
+					setTimeout(fCallback, 1, false, e);
+				}
+			});
 	};
 
 export class FolderCollectionModel extends AbstractCollectionModel

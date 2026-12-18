@@ -905,7 +905,7 @@ class Actions
 
 	public function cacheByKey(string $sKey): bool
 	{
-		if ($sKey && $this->oConfig->Get('cache', 'enable', true) && $this->oConfig->Get('cache', 'http', true)) {
+		if (!$this->bIsJson && $sKey && $this->oConfig->Get('cache', 'enable', true) && $this->oConfig->Get('cache', 'http', true)) {
 			\MailSo\Base\Http::ServerUseCache(
 				$this->etag($sKey),
 				0, // issue with messages
@@ -919,7 +919,7 @@ class Actions
 
 	public function verifyCacheByKey(string $sKey): void
 	{
-		if ($sKey && $this->oConfig->Get('cache', 'enable', true) && $this->oConfig->Get('cache', 'http', true)) {
+		if (!$this->bIsJson && $sKey && $this->oConfig->Get('cache', 'enable', true) && $this->oConfig->Get('cache', 'http', true)) {
 			\MailSo\Base\Http::checkETag($this->etag($sKey));
 //			\MailSo\Base\Http::checkLastModified(0);
 		}

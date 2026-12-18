@@ -43,6 +43,13 @@ abstract class Service
 			return true;
 		}
 
+		if (isset($_GET['shell-worker'])) {
+			$oHttp->ServerNoCache();
+			\header('Content-Type: application/javascript; charset=utf-8');
+			\readfile(APP_VERSION_ROOT_PATH.'static/js/min/serviceworker.min.js');
+			return true;
+		}
+
 		// See https://github.com/kjdev/php-ext-brotli
 		if (!empty($_SERVER['HTTP_ACCEPT_ENCODING'])
 		 && $oConfig->Get('webmail', 'compress_output', false)
@@ -203,20 +210,21 @@ abstract class Service
 				'{{BaseAppFaviconTouchLinkTag}}' => $sAppleTouchLink ? '<link type="image/png" rel="apple-touch-icon" href="'.$sAppleTouchLink.'">' : '',
 				'{{BaseAppManifestLink}}' => \SnappyMail\Branding::manifestUrl(),
 				'{{BaseFavIconSvg}}' => $sFaviconUrl ?: Utils::WebStaticPath('favicon.svg'),
-				'{{BaseThemeColor}}' => \SnappyMail\Branding::themeColor(),
 				'{{BaseBrandCss}}' => \SnappyMail\Branding::cssVariables(),
 				'{{LoadingDescriptionEsc}}' => \htmlspecialchars(\SnappyMail\Branding::loadingDescription($oConfig->Get('webmail', 'loading_description', '')), ENT_QUOTES|ENT_IGNORE, 'UTF-8'),
 				'{{BaseAppAdmin}}' => $bAdmin ? 1 : 0
 			);
 
+			$aTemplateParameters['{{Splash}}'] = Utils::WebStaticPath('images/launch.png');
 			$sMainCss = 'css/'.($bAdmin ? 'admin' : 'app').$sAppCssMin.'.css';
 			$sBootJs = 'static/js'.($sAppJsMin ? '/min' : '').'/boot'.$sAppJsMin.'.js';
 			$aTemplateParameters['{{BaseAppMainCssLink}}'] = Utils::WebStaticPath($sMainCss)
-				. '?v=' . \filemtime(APP_VERSION_ROOT_PATH.'static/'.$sMainCss);
+				. '?v=' . \hash_file('crc32b', APP_VERSION_ROOT_PATH.'static/'.$sMainCss);
 
 			$sCacheFileName = 'TMPL:' . \sha1(
 				Utils::jsonEncode(array(
 					\filemtime(APP_VERSION_ROOT_PATH.$sBootJs),
+					$aTemplateParameters['{{BaseAppMainCssLink}}'],
 					$sLanguage,
 					$oConfig->Get('cache', 'index', ''),
 					$oActions->Plugins()->Hash(),

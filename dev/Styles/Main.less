@@ -132,3 +132,35 @@ dialog > footer {
 		margin-left: -1px;
 	}
 }
+
+@media screen and (max-width: @maxMobileWidth) {
+	#rl-app dialog {
+		box-sizing: border-box;
+		min-width: 0;
+		max-width: calc(100vw - 24px);
+		overflow-wrap: anywhere;
+
+		> header, > footer, .modal-body {
+			box-sizing: border-box;
+			min-width: 0;
+			max-width: 100%;
+			white-space: normal;
+		}
+
+		> footer {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: flex-end;
+			gap: 8px;
+
+			.btn {
+				box-sizing: border-box;
+				max-width: 100%;
+				min-height: 44px;
+				height: auto;
+				white-space: normal;
+				margin: 0;
+			}
+		}
+	}
+}

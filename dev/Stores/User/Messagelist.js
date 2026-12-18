@@ -1,3 +1,4 @@
+import { mailKey, readMail, saveMail } from 'Storage/Mail';
 import { koComputable, addObservablesTo, addComputablesTo } from 'External/ko';
 
 import { SMAudio } from 'Common/Audio';
@@ -229,7 +230,30 @@ MessagelistUserStore.canSelect = () =>
 	&& SettingsUserStore.usePreviewPane();
 //	&& !SettingsUserStore.showNextMessage();
 
-let prevFolderName;
+let prevFolderName, initialList, listSequence = 0;
+
+const listKey = params => mailKey('list', params.folder, params.limit, params.sort,
+	params.useThreads || 0, params.threadAlgorithm || '');
+
+MessagelistUserStore.primeInbox = () => {
+	const params = {
+		folder: getFolderInboxName(),
+		offset: 0,
+		limit: SettingsUserStore.messagesPerPage(),
+		uidNext: 0,
+		sort: FolderUserStore.sortMode(),
+		search: '',
+		threadUid: 0
+	};
+	if (SettingsUserStore.useThreads()) {
+		params.useThreads = 1;
+		params.threadAlgorithm = SettingsUserStore.threadAlgorithm();
+	}
+	initialList = {
+		key: JSON.stringify(listKey(params)),
+		response: Remote.post('MessageList', null, params).catch(() => null)
+	};
+};
 
 /**
  * @param {boolean=} bDropPagePosition = false
@@ -261,7 +285,8 @@ MessagelistUserStore.reload = (bDropPagePosition = false, bDropCurrentFolderCach
 		);
 	}
 
-	if (prevFolderName != folderName) {
+	const changed = prevFolderName != folderName;
+	if (changed) {
 		prevFolderName = folderName;
 		MessagelistUserStore([]);
 	}
@@ -358,7 +383,10 @@ MessagelistUserStore.reload = (bDropPagePosition = false, bDropCurrentFolderCach
 					}
 
 					MessagelistUserStore(collection);
-					classifyMessagePage(collection);
+					if (!bCached) {
+						classifyMessagePage(collection);
+						Remote.prefetch(collection[0]);
+					}
 					MessagelistUserStore.isIncomplete(false);
 				} else {
 					MessagelistUserStore.count(0);
@@ -377,6 +405,37 @@ MessagelistUserStore.reload = (bDropPagePosition = false, bDropCurrentFolderCach
 	} else {
 		params.threadUid = 0;
 	}
+	const sequence = ++listSequence,
+		key = !iOffset && !params.search && !params.threadUid && listKey(params),
+		prime = initialList,
+		receive = (error, data) => {
+			if (sequence === listSequence) {
+				pending = false;
+				if (key && !error && data?.Result) {
+					saveMail(key, data);
+				}
+				fCallback(error, data, false);
+			}
+		};
+	let pending = true;
+	initialList = null;
+	if (changed && key) {
+		readMail(key).then(data => {
+			if (pending && sequence === listSequence && data) {
+				fCallback(0, data, true);
+			}
+		});
+	}
+	if (prime && prime.key === JSON.stringify(key)) {
+		prime.response.then(data => {
+			if (data) {
+				receive(0, data);
+			} else if (sequence === listSequence) {
+				Remote.request('MessageList', receive, params);
+			}
+		});
+		return;
+	}
 	if (folderETag) {
 		params.hash = folderETag + '-' + SettingsGet('accountHash');
 		sGetAdd = 'MessageList/' + SUB_QUERY_PREFIX + '/' + b64EncodeJSONSafe(params);
@@ -384,7 +443,7 @@ MessagelistUserStore.reload = (bDropPagePosition = false, bDropCurrentFolderCach
 	}
 
 	Remote.abort('MessageList', 'reload').request('MessageList',
-		fCallback,
+		receive,
 		params,
 		10000,
 		sGetAdd

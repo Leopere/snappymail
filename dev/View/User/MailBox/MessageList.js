@@ -1,3 +1,4 @@
+import Remote from 'Remote/User/Fetch';
 import ko from 'ko';
 import { addObservablesTo, addComputablesTo } from 'External/ko';
 
@@ -774,6 +775,12 @@ export class MailMessageList extends AbstractViewRight {
 	}
 
 	onBuild(dom) {
+		dom.addEventListener('pointerover', event => {
+			const row = event.target.closest('.messageListItem');
+			if (row && 'mouse' === event.pointerType && !row.contains(event.relatedTarget)) {
+				Remote.prefetch(ko.dataFor(row));
+			}
+		});
 		const b_content = dom.querySelector('.b-content'),
 			eqs = (ev, s) => ev.target.closestWithin(s, dom);
 

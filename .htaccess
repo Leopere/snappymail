@@ -15,7 +15,6 @@
 <IfModule mod_expires.c>
 	ExpiresActive On
 	ExpiresByType text/css A15768000
-	ExpiresByType text/html A15768000
 	ExpiresByType application/javascript A15768000
 	ExpiresByType image/gif A15768000
 	ExpiresByType image/jpeg A15768000
@@ -28,7 +27,7 @@
 </IfModule>
 
 <IfModule mod_headers.c>
-#	Header set Cache-Control "public, max-age=31536000"
+	Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} =~ m#^/(.*/)?snappymail/v/[^/]+/static/.+\.(js|mjs|css|woff2?|ttf|otf)$# && -f %{REQUEST_FILENAME}"
 #	Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; img-src 'self' data:; style-src 'self' 'unsafe-inline'"
 #	Header set Referrer-Policy "no-referrer"
 #	Header set Strict-Transport-Security "max-age=31536000"

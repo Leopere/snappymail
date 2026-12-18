@@ -1,8 +1,5 @@
-import { pString, pInt, b64EncodeJSONSafe } from 'Common/Utils';
-
-import {
-	getFolderFromCacheList
-} from 'Common/Cache';
+import { mailKey, readMail, saveMail } from 'Storage/Mail';
+import { b64EncodeJSONSafe } from 'Common/Utils';
 
 import { SettingsGet } from 'Common/Globals';
 import { SUB_QUERY_PREFIX } from 'Common/Links';
@@ -14,36 +11,49 @@ import { AbstractFetchRemote } from 'Remote/AbstractFetch';
 
 class RemoteUserFetch extends AbstractFetchRemote {
 
-	/**
-	 * @param {?Function} fCallback
-	 * @param {string} sFolderFullName
-	 * @param {number} iUid
-	 * @returns {boolean}
-	 */
-	message(fCallback, sFolderFullName, iUid) {
-		sFolderFullName = pString(sFolderFullName);
-		iUid = pInt(iUid);
-
-		if (getFolderFromCacheList(sFolderFullName) && 0 < iUid) {
-			this.abort('Message').request('Message',
-				fCallback,
-				{},
-				null,
-				'Message/' +
-					SUB_QUERY_PREFIX +
-					'/' +
-					b64EncodeJSONSafe([
-						sFolderFullName,
-						iUid,
-						AppUserStore.threadsAllowed() && SettingsUserStore.useThreads() ? 1 : 0,
-						SettingsGet('accountHash')
-					])
-			);
-
-			return true;
+	prefetch(message) {
+		if (!message || this.prefetching || message.size > 512000) {
+			return;
 		}
+		clearTimeout(this.prefetchTimer);
+		this.prefetchTimer = setTimeout(() => {
+			this.prefetching = true;
+			this.message(() => {
+				this.prefetching = false;
+			}, message, true);
+		}, 450);
+	}
 
-		return false;
+	async message(callback, message, background = false) {
+		const {folder, uid, hash, messageId, size, dateTimestamp} = message,
+			key = mailKey('body', folder, uid, messageId || '', size, dateTimestamp()),
+			sequence = background ? 0 : (this.sequence = (this.sequence || 0) + 1),
+			valid = () => background || this.sequence === sequence,
+			cached = hash && await readMail(key);
+		if (!valid()) {
+			return;
+		}
+		if (cached && cached.Result.hash === hash) {
+			delete cached.Result.flags;
+			callback(0, cached);
+			return;
+		}
+		if (!background) {
+			clearTimeout(this.prefetchTimer);
+			this.abort('Message');
+		}
+		const path = 'Message/' + SUB_QUERY_PREFIX + '/' + b64EncodeJSONSafe([
+			folder, uid, AppUserStore.threadsAllowed() && SettingsUserStore.useThreads() ? 1 : 0,
+			SettingsGet('accountHash')
+		]);
+		this.request(background ? 'Prefetch' : 'Message', (error, data) => {
+			if (!error && data?.Result?.hash && data.Result.size <= 2097152) {
+				saveMail(key, data);
+			}
+			if (valid()) {
+				callback(error, data);
+			}
+		}, {}, null, path);
 	}
 
 	/**

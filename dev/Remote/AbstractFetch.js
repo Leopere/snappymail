@@ -65,8 +65,12 @@ fetchJSON = (action, sUrl, params, timeout, jsonCallback) => {
 		}
 		controller.abort(new DOMException(action, 'TimeoutError'));
 	}, timeout);
-	const request = () => rl.fetchJSON(sUrl, {signal: signal}, params);
-	return (rl.ensureTransport ? rl.ensureTransport() : Promise.resolve()).then(request).then(data => {
+	const headers = {};
+	if (['MessageList', 'Folders', 'Message', 'Prefetch'].includes(action)) {
+		headers['X-SM-Account'] = rl.settings.get('accountHash');
+	}
+	const request = () => rl.fetchJSON(sUrl, {signal, headers}, params);
+	return request().then(data => {
 		finish();
 		return jsonCallback ? jsonCallback(data) : Promise.resolve(data);
 	}).catch(err => {
@@ -127,8 +131,7 @@ export class AbstractFetchRemote
 				}
 			};
 
-		return (rl.ensureTransport ? rl.ensureTransport() : Promise.resolve())
-			.then(read)
+		return read()
 			.finally(() => clearTimeout(timeoutId));
 	}
 
@@ -180,7 +183,9 @@ export class AbstractFetchRemote
 			}
 		)
 		.catch(err => {
-			console.error({fetchError:err});
+			if (!err.aborted) {
+				console.error({fetchError:err});
+			}
 			fCallback && fCallback(
 				'TimeoutError' == err.name ? 3 : (err.name == 'AbortError' ? 2 : 1),
 				err

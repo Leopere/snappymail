@@ -366,7 +366,7 @@ populateMessageBody = (oMessage, popup) => {
 					}
 				}
 				popup || MessageUserStore.loading(false);
-			}, oMessage.folder, oMessage.uid);
+			}, oMessage);
 		}
 	}
 };

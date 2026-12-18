@@ -177,8 +177,8 @@ const { SMART_ARCHIVE_FOLDER_NAMES, setupSmartArchiveFolders } = context.module.
 		'a saved opt-out must override the account default');
 	assert.match(userSettings, /setSettingsFromParams\(\$oSettingsLocal, 'SmartArchiveEnabled', 'bool'\)/,
 		'the enable switch must persist server-side');
-	assert.match(userApp, /smartArchiveEnabled\(\) && await setupSmartArchiveFolders\(\)/,
-		'enabled accounts must repair setup before mailbox screens start');
+	assert.match(userApp, /startScreens\(\[\s*MailBoxUserScreen[\s\S]*smartArchiveEnabled\(\)[\s\S]*setTimeout\(\(\) => setupSmartArchiveFolders\(\)/,
+		'enabled accounts must schedule setup after mailbox screens start');
 	assert.match(classifier, /if \(!SettingsUserStore\.smartArchiveEnabled\(\)\) \{\s*return;/,
 		'disabled accounts must not run classification');
 	const automaticPersistence = classifier.match(/persistAutomaticCategory = \(message, result\) => \{[\s\S]*?\n\t\};/)?.[0] || '';

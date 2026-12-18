@@ -229,15 +229,18 @@ export class AppUser extends AbstractApp {
 			// Start loading the browser vault before an encrypted inbox item can open.
 			PgpUserStore.init();
 
-			loadFolders(async (success, error) => {
+			MessagelistUserStore.primeInbox();
+			loadFolders((success, error) => {
 				try {
 					if (success) {
-						SettingsUserStore.smartArchiveEnabled() && await setupSmartArchiveFolders();
 						startScreens([
 							MailBoxUserScreen,
 							SettingsUserScreen
 						]);
 
+						if (SettingsUserStore.smartArchiveEnabled()) {
+							setTimeout(() => setupSmartArchiveFolders().catch(error => console.warn(error)), 1000);
+						}
 						setRefreshFoldersInterval(SettingsGet('CheckMailInterval'));
 
 						loadAccountsAndIdentities();
@@ -279,7 +282,7 @@ export class AppUser extends AbstractApp {
 				} catch (e) {
 					console.error(e);
 				}
-			});
+			}, true);
 		} else {
 			startScreens([LoginUserScreen]);
 		}

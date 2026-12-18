@@ -1,3 +1,4 @@
+import { clearMail } from 'Storage/Mail';
 import ko from 'ko';
 
 import { logoutLink } from 'Common/Links';
@@ -19,7 +20,8 @@ export class AbstractApp {
 		this.Remote = Remote;
 	}
 
-	logoutReload(url) {
+	async logoutReload(url) {
+		await clearMail();
 		arePopupsVisible(false);
 		url = url || logoutLink();
 		if (location.href !== url) {

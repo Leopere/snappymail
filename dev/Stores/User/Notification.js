@@ -68,25 +68,15 @@ export const NotificationUserStore = new class {
 				options.tag = messageData.uid;
 			}
 			if (WorkerNotifications) {
-				// Service-Worker-Allowed HTTP header to allow the scope.
-				WorkerNotifications.register(staticLink('js/serviceworker.js'), {scope:'/'})
-				.then(() =>
-					WorkerNotifications.ready.then(registration =>
-						/* Show the notification */
-						registration
-							.showNotification(title, options)
-							.then(() =>
-								registration.getNotifications().then((/*notifications*/) => {
-									/* Send an empty message so the Worker knows who the client is */
-									registration.active.postMessage('');
-								})
-							)
-					)
-				)
-				.catch(e => {
-					console.error(e);
-					WorkerNotifications = null;
-				});
+				WorkerNotifications.ready
+					.then(async registration => {
+						await registration.showNotification(title, options);
+						registration.active.postMessage('');
+					})
+					.catch(e => {
+						console.error(e);
+						WorkerNotifications = null;
+					});
 			} else {
 				const notification = new HTML5Notification(title, options);
 				notification.show?.();

@@ -23,7 +23,7 @@ const
 			script.onload = () => resolve();
 			script.onerror = () => reject('Failed loading ' + src);
 			script.src = src;
-//			script.async = true;
+			script.async = true;
 			doc.head.append(script);
 		}) : Promise.reject('src is empty'),
 
@@ -343,7 +343,6 @@ const
 	startTransportKeepAlive = () => {
 		clearInterval(transportPingTimer);
 		const tick = () => !doc.hidden && ensureTransport().catch(() => null);
-		tick();
 		transportPingTimer = setInterval(tick, transportPingInterval);
 		doc.addEventListener('visibilitychange', tick);
 	};
@@ -366,8 +365,6 @@ window.rl = {
 	},
 
 	loadScript: loadScript,
-
-	ensureTransport: ensureTransport,
 
 	fetch: (resource, init, postData) => {
 		init = Object.assign({
@@ -450,8 +447,7 @@ if (!navigator.cookieEnabled) {
 } else if (![].flat) {
 	toggle(eId('BadBrowser'));
 } else {
-	ensureTransport()
-		.then(loadAppData)
+	loadAppData()
 		.then(appData => {
 			RL_APP_DATA = appData;
 			installNotomoErrorReporter(appData);
@@ -464,9 +460,24 @@ if (!navigator.cookieEnabled) {
 		hint.as = 'script';
 		hint.href = appUrl;
 		doc.head.append(hint);
+		if (!admin && navigator.serviceWorker) {
+			const css = new URL(doc.querySelector('link[rel="stylesheet"]').href),
+				version = new URLSearchParams({
+					'shell-worker': url,
+					css: css.pathname + css.search,
+					theme: doc.getElementById('app-theme-style').dataset.name,
+					icons: doc.documentElement.dataset.platformIcons
+				});
+			navigator.serviceWorker.register('?' + version, {updateViaCache: 'none'})
+				.catch(error => console.warn(error));
+		}
 		loadScript(url)
 			.then(() => loadScript(appUrl))
-			.then(() => appData.PluginsLink ? loadScript(qUri(appData.PluginsLink)) : Promise.resolve())
+			.then(() => {
+				if (appData.PluginsLink) {
+					loadScript(qUri(appData.PluginsLink)).catch(error => console.warn(error));
+				}
+			})
 			.then(() => rl.app
 				? cb()
 				: doc.addEventListener('readystatechange', () => 'complete' == doc.readyState && cb())
