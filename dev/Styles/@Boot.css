@@ -58,7 +58,7 @@ html, body {
 body#rl-app {
 	height: 100vh;
 	height: 100dvh;
-	width: 100vw;
+	width: 100%;
 }
 
 #rl-loading, #rl-loading-error, #rl-BadBrowser, #rl-NoCookie {

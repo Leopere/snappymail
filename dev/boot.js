@@ -134,7 +134,8 @@ const
 
 				host.dataset.snappymailBugReport = '';
 				style.textContent =
-					':host{all:initial;position:fixed;right:16px;bottom:16px;z-index:2147483647;' +
+					':host{all:initial;position:fixed;z-index:2147483647;' +
+						'right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));' +
 						'font:14px system-ui;color:#172033}*{box-sizing:border-box}' +
 					'button{border:0;border-radius:8px;background:#2f5bea;color:white;padding:9px 13px;' +
 						'font:600 14px system-ui;cursor:pointer}' +
@@ -146,6 +147,7 @@ const
 					'p{font-size:12px;color:#526074}' +
 					'input[type=text]{width:100%;padding:9px;border:1px solid #aeb7c7;border-radius:7px;' +
 						'font:14px system-ui}' +
+					'@media(max-width:799px){input[type=text]{font-size:16px}}' +
 					'label input{margin-right:6px}.status{min-height:20px;margin:8px 0;color:#9b2c2c}' +
 					'.actions{display:flex;justify-content:flex-end;gap:8px}' +
 					'.cancel{background:white;color:#24324a;border:1px solid #aeb7c7}.ok{color:#276749}';

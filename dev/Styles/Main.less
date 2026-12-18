@@ -134,11 +134,18 @@ dialog > footer {
 }
 
 @media screen and (max-width: @maxMobileWidth) {
+	#rl-app :is(input, textarea, select, .emailaddresses input, .inputSearch, .squire-wysiwyg) {
+		font-size: 16px !important;
+	}
+
 	#rl-app dialog {
 		box-sizing: border-box;
 		min-width: 0;
-		max-width: calc(100vw - 24px);
 		overflow-wrap: anywhere;
+
+		&:not(#V-PopupsCompose) {
+			max-width: calc(100vw - 24px);
+		}
 
 		> header, > footer, .modal-body {
 			box-sizing: border-box;
