@@ -79,7 +79,8 @@
 	}
 
 	.btn.buttonMoreSearch {
-		font-size: 80%;
+		font-size: 18px;
+		line-height: 1;
 		padding-left: 8px;
 		padding-right: 8px;
 	}
@@ -537,13 +538,11 @@
 	}
 	.flagParent::after {
 		content: '📌';
-		filter: grayscale(1);
-		font-family: system-ui, sans-serif;
+		font-family: var(--sm-icons, "snappymail-android");
 		opacity: .35;
 	}
 	&.msgflag-\\flagged .flagParent::after,
 	&.hasFlaggedSubMessage .flagParent::after {
-		filter: none;
 		opacity: 1;
 	}
 	&:not(.msgflag-\\flagged):not(.hasFlaggedSubMessage) .flagParent:not(:hover)::after {
@@ -551,7 +550,7 @@
 	}
 
 	.senderParent::before {
-		font-family: snappymail;
+		font-family: var(--sm-icons, "snappymail-android");
 	}
 	&.msgflag-\\answered .senderParent::before {
 		content: '← ';

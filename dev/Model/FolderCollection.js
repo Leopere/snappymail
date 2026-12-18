@@ -487,10 +487,10 @@ export class FolderModel extends AbstractModel {
 				{
 					case 1: return '📥'; // FolderType.Inbox
 					case 2: return '📧'; // FolderType.Sent icon-paper-plane
-					case 3: return '🗎'; // FolderType.Drafts
+					case 3: return '\uE106'; // FolderType.Drafts
 					case 4: return '⚠'; // FolderType.Junk
 					case 5: return '🗑'; // FolderType.Trash
-					case 6: return '✓'; // FolderType.Archive / Done
+					case 6: return '🗄'; // FolderType.Archive / Done
 				}
 				return null;
 			},

@@ -107,57 +107,57 @@ class SquireUI
 				},
 				dir: {
 					dir_ltr: {
-						html: '⁋',
+						icon: '\uE110',
 						cmd: () => squire.setTextDirection('ltr')
 					},
 					dir_rtl: {
-						html: '¶',
+						icon: '\uE111',
 						cmd: () => squire.setTextDirection('rtl')
 					}
 				},
 				colors: {
 					textColor: {
-						html: 'A<sub>▾</sub>',
+						icon: '\uE112',
 						cmd: doClr('color')
 					},
 					backgroundColor: {
-						html: '🎨', /* ▧ */
+						icon: '🎨', /* ▧ */
 						cmd: doClr('backgroundColor')
 					},
 				},
 				inline: {
 					bold: {
-						html: 'B',
+						icon: '\uE113',
 						cmd: () => this.doAction('bold'),
 						key: 'B',
 						matches: 'B,STRONG'
 					},
 					italic: {
-						html: 'I',
+						icon: '\uE114',
 						cmd: () => this.doAction('italic'),
 						key: 'I',
 						matches: 'I'
 					},
 					underline: {
-						html: '<u>U</u>',
+						icon: '\uE115',
 						cmd: () => this.doAction('underline'),
 						key: 'U',
 						matches: 'U'
 					},
 					strike: {
-						html: '<s>S</s>',
+						icon: '\uE116',
 						cmd: () => this.doAction('strikethrough'),
 						key: 'Shift + 7',
 						matches: 'S'
 					},
 					sub: {
-						html: 'Xₙ',
+						icon: '\uE117',
 						cmd: () => this.doAction('subscript'),
 						key: 'Shift + 5',
 						matches: 'SUB'
 					},
 					sup: {
-						html: 'Xⁿ',
+						icon: '\uE118',
 						cmd: () => this.doAction('superscript'),
 						key: 'Shift + 6',
 						matches: 'SUP'
@@ -165,19 +165,19 @@ class SquireUI
 				},
 				block: {
 					ol: {
-						html: '1≡',
+						icon: '\uE119',
 						cmd: () => this.doList('OL'),
 						key: 'Shift + 8',
 						matches: 'OL'
 					},
 					ul: {
-						html: '•≡',
+						icon: '\uE11A',
 						cmd: () => this.doList('UL'),
 						key: 'Shift + 9',
 						matches: 'UL'
 					},
 					quote: {
-						html: '"',
+						icon: '\uE11B',
 						cmd: () => {
 							let parent = squire.getSelectionClosest('UL,OL,BLOCKQUOTE')?.nodeName;
 							('BLOCKQUOTE' == parent) ? squire.decreaseQuoteLevel() : squire.increaseQuoteLevel();
@@ -185,19 +185,19 @@ class SquireUI
 						matches: 'BLOCKQUOTE'
 					},
 					indentDecrease: {
-						html: '⇤',
+						icon: '\uE11C',
 						cmd: () => squire.changeIndentationLevel('decrease'),
 						key: ']'
 					},
 					indentIncrease: {
-						html: '⇥',
+						icon: '\uE11D',
 						cmd: () => squire.changeIndentationLevel('increase'),
 						key: '['
 					}
 				},
 				targets: {
 					link: {
-						html: '🔗',
+						icon: '🔗',
 						cmd: () => {
 							let node = squire.getSelectionClosest('A'),
 								url = prompt("Link", node?.href || "https://");
@@ -208,7 +208,7 @@ class SquireUI
 						matches: 'A'
 					},
 					imageUrl: {
-						html: '🖼️',
+						icon: '🖼',
 						cmd: () => {
 							let node = squire.getSelectionClosest('IMG'),
 								src = prompt("Image", node?.src || "https://");
@@ -217,7 +217,7 @@ class SquireUI
 						matches: 'IMG'
 					},
 					imageUpload: {
-						html: '📂️',
+						icon: '\uE11E',
 						cmd: () => browseImage.click(),
 						matches: 'IMG'
 					}
@@ -229,17 +229,17 @@ class SquireUI
 */
 				changes: {
 					undo: {
-						html: '↶',
+						icon: '\uE11F',
 						cmd: () => squire.undo(),
 						key: 'Z'
 					},
 					redo: {
-						html: '↷',
+						icon: '\uE120',
 						cmd: () => squire.redo(),
 						key: 'Y'
 					},
 					source: {
-						html: '👁',
+						icon: '👁',
 						cmd: btn => {
 							this.setMode('source' == this.mode ? 'wysiwyg' : 'source');
 							btn.classList.toggle('active', 'source' == this.mode);
@@ -249,7 +249,7 @@ class SquireUI
 
 				clear: {
 					removeStyle: {
-						html: '⎚',
+						icon: '\uE121',
 						cmd: () => squire.setStyle()
 					}
 				}
@@ -386,7 +386,7 @@ class SquireUI
 					input = createElement('button');
 					input.type = 'button';
 					input.className = 'btn';
-					input.innerHTML = cfg.html;
+					input.textContent = cfg.icon;
 					input.action_cmd = cfg.cmd;
 /*
 					input.addEventListener('pointerdown', () => touchTap = input, {passive:true});

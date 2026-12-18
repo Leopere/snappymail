@@ -1,18 +1,26 @@
 @charset "UTF-8";
 
 @font-face {
-  font-family: "snappymail";
-  src: url("fonts/snappymail.woff2") format("woff2"), url("fonts/snappymail.woff") format("woff");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
+  font-family: "snappymail-apple";
+  src: url("fonts/snappymail.apple.woff2") format("woff2");
+  font-display: block;
+}
+
+@font-face {
+  font-family: "snappymail-android";
+  src: url("fonts/snappymail.android.woff2") format("woff2");
+  font-display: block;
+}
+
+[data-platform-icons="apple"] {
+  --sm-icons: "snappymail-apple";
 }
 
 .fontastic,
 [data-icon]::before,
 [class^="icon-"]::before,
 [class*=" icon-"]::before {
-  font-family: "snappymail" !important;
+  font-family: var(--sm-icons, "snappymail-android") !important;
   font-style: normal !important;
   font-weight: normal !important;
   font-variant: normal !important;

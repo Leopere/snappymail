@@ -40,17 +40,14 @@
 
 	margin: 0 -1px;
 
-	border: 3px solid #aaa;
-	border-top-color: #333;
+	border: 3px solid transparent;
+	border-top-color: #999;
 	border-radius: 100%;
 
 	vertical-align: text-top;
 }
 
-.icon-spinner:not(.not-animated),
-.list-loading .icon-spinner.not-animated {
-	border-color: transparent;
-	border-top-color: #999;
+.icon-spinner, .list-loading .icon-refresh {
 	animation: rotation .8s infinite ease-in-out;
 }
 
@@ -62,4 +59,106 @@
 .fontastic.icon-spinner {
 	text-indent: -5em;
 	overflow: hidden;
+}
+
+.icon-refresh {
+	line-height: 1;
+	vertical-align: middle;
+
+	&::before {
+		content: '\e101';
+	}
+}
+
+.btn.fontastic, .btn .fontastic, .btn [class^="icon-"]:not(.icon-spinner), .btn.icon-folder-add::before,
+.squire-toolbar button[data-action], .dropdown-menu [data-icon]::before {
+	font-size: 18px;
+	text-shadow: none;
+}
+
+.btn.fontastic {
+	line-height: 32px !important;
+	padding-inline: 8px;
+}
+
+.btn-toolbar .btn, #V-PopupsCompose header .btn {
+	box-sizing: border-box;
+	min-width: 34px;
+	min-height: 34px;
+	text-shadow: none;
+
+	&:hover:not(.disabled) {
+		opacity: 1;
+		border-color: currentColor;
+	}
+
+	&:active:not(.disabled) {
+		box-shadow: inset 0 0 0 2px currentColor;
+	}
+}
+
+.btn:focus-visible, .b-folders a:focus-visible, .dropdown-menu a:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -3px;
+}
+
+.btn-toolbar .btn-success, #V-PopupsCompose header .btn-success {
+	background-color: var(--brand-primary-color, var(--btn-success-bg-clr, #537600));
+}
+
+#V-PopupsCompose header .btn-danger {
+	background-color: var(--btn-danger-bg-clr, #bd3732);
+}
+
+.b-folders [data-icon]::before {
+	font-size: 18px;
+	vertical-align: middle;
+}
+
+@media screen and (max-width: @maxMobileWidth) {
+	#rl-app .btn-toolbar .btn, #V-MailMessageList .btn-toolbar .btn,
+	.messageView .message-fixed-button-toolbar .btn,
+	#V-PopupsCompose header .btn, #composeUploadButton, #top-system-dropdown-id,
+	.messageList .btn.buttonMoreSearch {
+		min-width: 40px;
+		min-height: 40px;
+		padding-inline: 6px;
+		line-height: 38px !important;
+	}
+
+	#rl-app #rl-right .toggleLeft::before, #V-MailMessageList .toggleLeft::before {
+		content: '\e104';
+	}
+
+	.b-folders li > a.selectable, .dropdown-menu a {
+		min-height: 40px;
+		box-sizing: border-box;
+	}
+
+	#V-MailMessageList .inputSearch {
+		height: 40px;
+	}
+
+	#V-MailMessageList .btn-toolbar.hasChecked {
+		gap: 4px;
+	}
+
+	#V-PopupsCompose header .close,
+	#V-PopupsCompose header .minimize-custom {
+		box-sizing: border-box;
+		display: inline-block;
+		line-height: 40px;
+		height: 40px;
+		margin: 0;
+		width: 40px;
+		text-align: center;
+	}
+
+	#V-PopupsCompose header .minimize-custom {
+		border: none;
+
+		&::after {
+			content: '−';
+		}
+	}
 }

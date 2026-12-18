@@ -1,5 +1,11 @@
 (doc => {
 
+const ua = navigator.userAgent;
+doc.documentElement.dataset.platformIcons = /iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(ua)
+	|| (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+	|| (/Version\/.*Safari\//.test(ua) && !/Android|Chrome|Chromium/.test(ua))
+	? 'apple' : 'android';
+
 const
 	qUri = path => doc.location.pathname.replace(/\/+$/,'') + '/?/' + path,
 	eId = id => doc.getElementById('rl-'+id),

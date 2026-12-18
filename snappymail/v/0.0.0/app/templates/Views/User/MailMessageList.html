@@ -1,14 +1,14 @@
 <div class="btn-toolbar" data-bind="css: {'hasChecked':messageList.hasChecked}">
-	<a class="btn btn-thin fontastic toggleLeft"></a>
+	<a class="btn btn-thin fontastic toggleLeft" data-i18n="[title]SHORTCUTS_HELP/TAB_FOLDER_LIST"></a>
 	<a class="btn buttonCompose onCheckedHide" data-bind="click: composeClick, css: {'btn-warning': composeInEdit, 'btn-success': !composeInEdit()}" data-i18n="[title]FOLDER_LIST/BUTTON_NEW_MESSAGE">
-		<i class="fontastic compose-plus">✚</i>
+		<i class="fontastic compose-plus">&#xE100;</i>
 	</a>
 	<a class="btn onCheckedHide" data-bind="click: reload" data-i18n="[title]MESSAGE_LIST/BUTTON_RELOAD">
-		<i class="icon-spinner not-animated"></i>
+		<i class="icon-refresh"></i>
 	</a>
 	<a href="#" tabindex="-1" class="btn onCheckedShow" data-bind="command: moveCommand" data-i18n="[title]GLOBAL/MOVE_TO">
 		<i class="icon-copy visible-on-ctrl-btn"></i>
-		<i class="fontastic hidden-on-ctrl-btn">📁</i>
+		<i class="fontastic hidden-on-ctrl-btn">&#xE105;</i>
 	</a>
 	<div class="btn-group onCheckedShow">
 		<a class="btn fontastic" data-bind="visible: archiveAllowed, command: archiveCommand" data-i18n="[title]GLOBAL/TO_ARCHIVE">🗄</a>
@@ -25,10 +25,10 @@
 		<a id="more-list-dropdown-id" class="btn dropdown-toggle fontastic" href="#" tabindex="-1" data-i18n="[title]GLOBAL/MORE">☰</a>
 		<menu class="dropdown-menu" role="menu" aria-labelledby="more-list-dropdown-id">
 			<li role="presentation" data-bind="click: listUnsetSeen, css: {'disabled': !messageList.hasCheckedOrSelected()}">
-				<a href="#" tabindex="-1" data-icon="" data-i18n="MESSAGE_LIST/MENU_UNSET_SEEN"></a>
+				<a href="#" tabindex="-1" data-icon="&#xE103;" data-i18n="MESSAGE_LIST/MENU_UNSET_SEEN"></a>
 			</li>
 			<li role="presentation" data-bind="click: listSetSeen, css: {'disabled': !messageList.hasCheckedOrSelected()}">
-				<a href="#" tabindex="-1" data-icon="" data-i18n="MESSAGE_LIST/MENU_SET_SEEN"></a>
+				<a href="#" tabindex="-1" data-icon="&#xE102;" data-i18n="MESSAGE_LIST/MENU_SET_SEEN"></a>
 			</li>
 			<li role="presentation" data-bind="click: listSetFlags, css: {'disabled': !messageList.hasCheckedOrSelected()}">
 				<a href="#" tabindex="-1" data-icon="★" data-i18n="MESSAGE_LIST/MENU_SET_FLAG"></a>
@@ -37,10 +37,10 @@
 				<a href="#" tabindex="-1" data-icon="☆" data-i18n="MESSAGE_LIST/MENU_UNSET_FLAG"></a>
 			</li>
 			<li role="presentation" data-bind="click: listSetAllSeen, css: {'disabled': !messageList().length}">
-				<a href="#" tabindex="-1" data-icon="" data-i18n="MESSAGE_LIST/MENU_SET_ALL_SEEN"></a>
+				<a href="#" tabindex="-1" data-icon="&#xE102;" data-i18n="MESSAGE_LIST/MENU_SET_ALL_SEEN"></a>
 			</li>
 			<li class="dividerbar" role="presentation" data-bind="command: forwardCommand">
-				<a href="#" tabindex="-1" data-icon="↞" data-i18n="MESSAGE_LIST/BUTTON_MULTY_FORWARD"></a>
+				<a href="#" tabindex="-1" data-icon="&#xE109;" data-i18n="MESSAGE_LIST/BUTTON_MULTY_FORWARD"></a>
 			</li>
 			<li role="presentation" data-bind="command: downloadAttachCommand, visible: downloadAsZipAllowed">
 				<a href="#" tabindex="-1" data-icon="📦" data-i18n="MESSAGE_LIST/DOWNLOAD_ALL_ATTACHMENTS"></a>
@@ -49,7 +49,7 @@
 				<a href="#" tabindex="-1" data-icon="💾" data-i18n="MESSAGE/LINK_DOWNLOAD_AS_ZIP"></a>
 			</li>
 			<li class="dividerbar" role="presentation" data-bind="command: moveCommand">
-				<a href="#" tabindex="-1" data-icon="📁" data-i18n="GLOBAL/MOVE_TO"></a>
+				<a href="#" tabindex="-1" data-icon="&#xE105;" data-i18n="GLOBAL/MOVE_TO"></a>
 			</li>
 			<li class="presentation" role="presentation" data-bind="command: copyCommand">
 				<a href="#" tabindex="-1" data-icon="&#xE068;" data-i18n="GLOBAL/COPY_TO"></a>
@@ -67,7 +67,7 @@
 				<a href="#" tabindex="-1" data-icon="🗑" data-i18n="GLOBAL/DELETE"></a>
 			</li>
 			<li role="presentation" data-bind="command: undeleteCommand, hidden: hideDeleted">
-				<a href="#" tabindex="-1" data-icon="🗑" data-i18n="GLOBAL/UNDELETE" class="rotate"></a>
+				<a href="#" tabindex="-1" data-icon="&#xE107;" data-i18n="GLOBAL/UNDELETE"></a>
 			</li>
 			<li role="presentation" data-bind="visible: allowDangerousActions, command: deleteWithoutMoveCommand">
 				<a href="#" tabindex="-1" data-icon="🗑" data-i18n="MESSAGE_LIST/BUTTON_DELETE_WITHOUT_MOVE"></a>
@@ -78,7 +78,7 @@
 		</menu>
 	</div>
 	<div class="btn-group dropdown onCheckedHide" data-bind="visible: !sortSupported()">
-		<div id="no-sort-list" class="btn fontastic" data-i18n="[title]MESSAGE_LIST/NO_SORT">✖⬇</div>
+		<div id="no-sort-list" class="btn fontastic" data-i18n="[title]MESSAGE_LIST/NO_SORT">&#xE10A;</div>
 	</div>
 	<div class="btn-group dropdown onCheckedHide" data-bind="visible: sortSupported(), registerBootstrapDropdown: true">
 		<a id="sort-list-dropdown-id" class="btn dropdown-toggle fontastic" href="#" tabindex="-1" data-i18n="[title]MESSAGE_LIST/SORT" data-bind="text: sortText">⬇</a>
@@ -123,12 +123,12 @@
 
 <div class="messageList g-ui-user-select-none" data-bind="css: {'hideMessageListCheckbox': !useCheckboxesInList(), 'mobileSelectionMode': messageList.hasChecked }">
 	<div class="second-toolbar thm-message-list-top-toolbar">
-		<i class="checkboxCheckAll fontastic" data-bind="text: checkAll() ? (isIncompleteChecked() ? '▣' : '☑') : '☐'"></i>
+		<i class="checkboxCheckAll fontastic" title="Select all messages" aria-label="Select all messages" data-bind="text: checkAll() ? (isIncompleteChecked() ? '▣' : '☑') : '☐'"></i>
 		<div class="search-input-wrp">
 			<input type="search" class="inputSearch" tabindex="-1" placeholder="Search" autocorrect="off" autocapitalize="off" data-i18n="[placeholder]GLOBAL/SEARCH" data-bind="textInput: inputSearch, hasfocus: focusSearch">
-			<a class="closeSearch" data-bind="click: cancelSearch, visible: messageListSearchDesc()">×</a>
+			<a class="closeSearch" data-i18n="[title]GLOBAL/CANCEL" data-bind="click: cancelSearch, visible: messageListSearchDesc()">×</a>
 		</div>
-		<a class="btn buttonMoreSearch" data-bind="click: advancedSearchClick">▼</a>
+		<a class="btn buttonMoreSearch icon-filter" data-i18n="[title]SHORTCUTS_HELP/LABEL_ADVANCED_SEARCH" data-bind="click: advancedSearchClick"></a>
 	</div>
 	<div class="b-content">
 		<div class="listThreadUidDesc" data-bind="visible: messageList.threadUid(), click: cancelThreadUid"
@@ -183,7 +183,7 @@
 						data-bind="attr: {'aria-checked': checked() ? 'true' : 'false'}">
 						<div class="checkboxMessage fontastic" data-bind="text: checked() ? '☑' : '☐'"></div>
 					</div><div class="messageListItemContent">
-						<div class="flagParent fontastic"></div>
+						<div class="flagParent fontastic" title="Toggle pin" aria-label="Toggle pin"></div>
 						<div class="senderParent" data-bind="attr: {title: senderClearEmailsString}, text: senderEmailsString"></div>
 						<div class="subjectParent" data-bind="text: subject"></div>
 						<span class="messageCategoryBadge" data-bind="visible: $root.smartArchiveEnabled() &amp;&amp; category(), text: categoryLabel,
@@ -223,7 +223,7 @@
 						data-bind="attr: {'aria-checked': checked() ? 'true' : 'false'}">
 						<div class="checkboxMessage fontastic" data-bind="text: checked() ? '☑' : '☐'"></div>
 					</div><div class="messageListItemContent" data-bind="attr:{style:indent()}, css:{reply:indent()}">
-						<div class="flagParent fontastic"></div>
+						<div class="flagParent fontastic" title="Toggle pin" aria-label="Toggle pin"></div>
 						<div class="senderParent" data-bind="attr: {title: senderClearEmailsString}, text: senderEmailsString"></div>
 						<div class="subjectParent" data-bind="text: subject"></div>
 						<span class="messageCategoryBadge" data-bind="visible: $root.smartArchiveEnabled() &amp;&amp; category(), text: categoryLabel,

@@ -1,7 +1,7 @@
 <div class="top-toolbar message-navigation-bar g-ui-user-select-none btn-toolbar">
 	<div class="message-navigation-leading">
 		<div class="btn-group" data-i18n="[title]GLOBAL/CLOSE">
-			<a class="btn buttonClose fontastic" data-bind="click: closeMessage">✖</a>
+			<a class="btn buttonClose fontastic" data-i18n="[title]GLOBAL/CLOSE" data-bind="click: closeMessage">✖</a>
 		</div>
 		<div class="btn-group message-navigation-stepper">
 			<a class="btn btn-thin buttonUp fontastic" data-bind="command: goUpCommand"
@@ -12,7 +12,7 @@
 	</div>
 	<div class="message-navigation-actions">
 		<div class="btn-group" data-bind="visible: isDraftFolder()" data-i18n="[title]MESSAGE/BUTTON_EDIT">
-			<a class="btn buttonEdit fontastic" data-bind="command: editCommand">🖉</a>
+			<a class="btn buttonEdit fontastic" data-i18n="[title]MESSAGE/BUTTON_EDIT" data-bind="command: editCommand">🖉</a>
 		</div>
 		<div class="btn-group">
 			<a class="btn fontastic" data-bind="visible: archiveAllowed, command: archiveCommand"
@@ -20,13 +20,13 @@
 			<a class="btn fontastic" data-bind="visible: !canBeUndeleted(), command: deleteCommand"
 				data-i18n="[title]GLOBAL/DELETE">🗑</a>
 			<a class="btn fontastic" data-bind="visible: canBeUndeleted, command: undeleteCommand"
-				data-i18n="[title]GLOBAL/UNDELETE"><span class="btn-rotate">🗑</span></a>
+				data-i18n="[title]GLOBAL/UNDELETE">&#xE107;</a>
 		</div>
 	</div>
 </div>
 <div class="messageView">
 	<div class="b-message-view-backdrop" data-bind="visible: moveAction">
-		<div class="backdrop-message" data-icon="📁" data-i18n="MESSAGE/MESSAGE_VIEW_MOVE_DESC"></div>
+		<div class="backdrop-message" data-icon="&#xE105;" data-i18n="MESSAGE/MESSAGE_VIEW_MOVE_DESC"></div>
 	</div>
 	<div class="b-message-view-checked-helper" data-bind="visible: !message() && '' === messageError() && hasCheckedMessages(), text: printableCheckedMessageCount()"></div>
 
@@ -39,7 +39,7 @@
 	<div class="b-message" data-bind="visible: message, i18nUpdate: message, css: message()?.lineAsCss(0)">
 		<div class="messageItemHeader message-reading-header" data-bind="if: message, i18nUpdate: message">
 			<div class="subjectParent">
-				<span class="flagParent g-ui-user-select-none flagOff fontastic" data-bind="text: message().isFlagged() ? '★' : '☆', css: {flagOn: message().isFlagged(), flagOff: !message().isFlagged()}"></span>
+				<span class="flagParent g-ui-user-select-none flagOff fontastic" title="Toggle pin" aria-label="Toggle pin" data-bind="text: message().isFlagged() ? '★' : '☆', css: {flagOn: message().isFlagged(), flagOff: !message().isFlagged()}"></span>
 				<span class="subject" data-bind="text: message().subject"></span>
 			</div>
 			<div class="message-identity-row">
@@ -79,11 +79,11 @@
 					<a class="btn buttonEdit fontastic" data-bind="visible: isDraftFolder(), command: editCommand"
 						data-i18n="[title]MESSAGE/BUTTON_EDIT">🖉</a>
 					<span class="message-default-action" data-bind="visible: canBeRepliedOrForwarded">
-						<a class="btn message-primary-action buttonReply" data-bind="visible: 1 == msgDefaultAction(), command: replyCommand">
+						<a class="btn message-primary-action buttonReply" data-i18n="[title]MESSAGE/BUTTON_REPLY" data-bind="visible: 1 == msgDefaultAction(), command: replyCommand">
 							<span class="fontastic" aria-hidden="true">←</span>
 							<span data-i18n="MESSAGE/BUTTON_REPLY"></span>
 						</a>
-						<a class="btn message-primary-action buttonReplyAll" data-bind="visible: 2 == msgDefaultAction(), command: replyAllCommand">
+						<a class="btn message-primary-action buttonReplyAll" data-i18n="[title]MESSAGE/BUTTON_REPLY_ALL" data-bind="visible: 2 == msgDefaultAction(), command: replyAllCommand">
 							<span class="fontastic" aria-hidden="true">↞</span>
 							<span data-i18n="MESSAGE/BUTTON_REPLY_ALL"></span>
 						</a>
@@ -91,7 +91,7 @@
 					<div class="btn-group message-actions-dropdown" data-bind="registerBootstrapDropdown: true, initDom: actionsMenu">
 						<a class="btn dropdown-toggle message-more-button" id="more-view-dropdown-id" href="#" role="button"
 							aria-haspopup="true" tabindex="0" data-i18n="[title]GLOBAL/MORE">
-							<span aria-hidden="true">•••</span>
+							<span class="fontastic" aria-hidden="true">☰</span>
 							<span class="message-action-button-label" data-i18n="GLOBAL/MORE"></span>
 						</a>
 						<menu class="dropdown-menu right-edge message-actions-menu" role="menu" aria-labelledby="more-view-dropdown-id">
@@ -144,13 +144,13 @@
 									</details>
 								</li>
 								<li role="presentation">
-									<a href="#" tabindex="-1" data-bind="click: setUnseen" data-icon="○" data-i18n="MESSAGE_LIST/MENU_UNSET_SEEN"></a>
+									<a href="#" tabindex="-1" data-bind="click: setUnseen" data-icon="&#xE103;" data-i18n="MESSAGE_LIST/MENU_UNSET_SEEN"></a>
 								</li>
 								<li role="presentation" data-bind="visible: archiveAllowed">
-									<a href="#" tabindex="-1" data-bind="command: archiveCommand" data-icon="✓" data-i18n="GLOBAL/TO_ARCHIVE"></a>
+									<a href="#" tabindex="-1" data-bind="command: archiveCommand" data-icon="🗄" data-i18n="GLOBAL/TO_ARCHIVE"></a>
 								</li>
 								<li role="presentation">
-									<a href="#" tabindex="-1" data-bind="command: moveCommand" data-icon="📁" data-i18n="GLOBAL/MOVE_TO"></a>
+									<a href="#" tabindex="-1" data-bind="command: moveCommand" data-icon="&#xE105;" data-i18n="GLOBAL/MOVE_TO"></a>
 								</li>
 								<li role="presentation">
 									<a href="#" tabindex="-1" data-bind="command: copyCommand" data-icon="&#xE068;" data-i18n="GLOBAL/COPY_TO"></a>
@@ -173,8 +173,8 @@
 										data-icon="🗑" data-i18n="GLOBAL/DELETE"></a>
 								</li>
 								<li role="presentation" data-bind="visible: canBeUndeleted">
-									<a href="#" tabindex="-1" class="message-action-destructive rotate" data-bind="command: undeleteCommand"
-										data-icon="🗑" data-i18n="GLOBAL/UNDELETE"></a>
+									<a href="#" tabindex="-1" class="message-action-destructive" data-bind="command: undeleteCommand"
+										data-icon="&#xE107;" data-i18n="GLOBAL/UNDELETE"></a>
 								</li>
 								<li role="presentation">
 									<a href="#" tabindex="-1" class="message-action-danger" data-bind="command: deleteWithoutMoveCommand"
@@ -339,7 +339,7 @@
 								</li>
 							</ul>
 							<!-- /ko -->
-							<i class="fontastic controls-handle" data-bind="visible: allowAttachmentControls, click: toggleAttachmentControls">⚙</i>
+							<i class="fontastic controls-handle" title="Attachment options" aria-label="Attachment options" data-bind="visible: allowAttachmentControls, click: toggleAttachmentControls">⚙</i>
 							<div class="attachmentsControls" data-bind="visible: showAttachmentControls">
 								<span data-bind="visible: downloadAsZipAllowed">
 									<i class="fontastic iconcolor-red" data-bind="visible: downloadAsZipError">✖</i>

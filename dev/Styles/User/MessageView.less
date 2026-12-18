@@ -33,6 +33,9 @@
 }
 
 #V-MailMessageView .top-toolbar {
+	align-items: center;
+	display: flex;
+	gap: 8px;
 	color: #fff;
 	justify-content: flex-start;
 	min-height: 36px;
@@ -110,7 +113,7 @@
 	}
 	.b-message-view-checked-helper::after {
 		content: ' ✉';
-		font-family: snappymail;
+		font-family: var(--sm-icons, "snappymail-android");
 	}
 
 	.b-message-view-desc {
@@ -799,7 +802,7 @@
 			}
 			img[data-x-src]:not([src])::after {
 				content: "🖼";
-				font-family: snappymail;
+				font-family: var(--sm-icons, "snappymail-android");
 				position: absolute;
 				top: 0;
 				left: 0;
@@ -879,6 +882,11 @@
 @media screen and (max-width: @maxMobileWidth) {
 	#V-MailMessageView {
 		padding-bottom: 0;
+
+		.top-toolbar .btn.fontastic {
+			min-width: 40px;
+			min-height: 40px;
+		}
 	}
 
 	.messageView {

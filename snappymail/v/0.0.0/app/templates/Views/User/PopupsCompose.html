@@ -1,14 +1,14 @@
 <header class="g-ui-user-select-none" data-bind="css: {loading: saving() || sending()}">
-	<a class="btn" data-bind="command: sendCommand, tooltipErrorTip: sendErrorDesc, css: {'btn-success': sendButtonSuccess, 'btn-danger': sendError, 'btn-warning': sendSuccessButSaveError }">
+	<a class="btn" data-i18n="[title]COMPOSE/BUTTON_SEND" data-bind="command: sendCommand, tooltipErrorTip: sendErrorDesc, css: {'btn-success': sendButtonSuccess, 'btn-danger': sendError, 'btn-warning': sendSuccessButSaveError }">
 		<i data-bind="css: {'icon-paper-plane': !sending(), 'icon-spinner': sending()}"></i>
 		<span class="hide-mobile" data-i18n="COMPOSE/BUTTON_SEND"></span>
 	</a>
-	<a class="btn button-save" data-bind="command: saveCommand, tooltipErrorTip: savedErrorDesc, css: {'btn-danger': savedError }">
+	<a class="btn button-save" data-i18n="[title]GLOBAL/SAVE" data-bind="command: saveCommand, tooltipErrorTip: savedErrorDesc, css: {'btn-danger': savedError }">
 		<i class="fontastic" data-bind="css: {'icon-spinner': saving()}">💾</i>
 		<span class="hide-mobile" data-i18n="GLOBAL/SAVE"></span>
 	</a>
 
-	<a class="btn btn-danger button-delete fontastic" data-bind="command: deleteCommand">🗑</a>
+	<a class="btn btn-danger button-delete fontastic" data-i18n="[title]GLOBAL/DELETE" data-bind="command: deleteCommand">🗑</a>
 	<span class="saved-text hide-mobile" data-bind="text: savedTimeText"></span>
 
 	<div class="pull-right">
@@ -16,7 +16,7 @@
 		<a class="btn hide-mobile" data-i18n="GLOBAL/CC" data-bind="visible: !showCc(), toggle: showCc"></a>
 		<a class="btn fontastic" data-bind="visible: allowContacts, command: contactsCommand" data-i18n="[title]GLOBAL/CONTACTS">📇</a>
 		<div class="btn-group dropdown" data-bind="registerBootstrapDropdown: true" style="display:inline-block;vertical-align:top">
-			<a class="btn dropdown-toggle fontastic">☰</a>
+			<a class="btn dropdown-toggle fontastic" data-i18n="[title]GLOBAL/MORE">☰</a>
 			<menu class="dropdown-menu right-edge" role="menu">
 				<li data-bind="toggle: showBcc">
 					<a>
@@ -129,7 +129,7 @@
 				<div class="btn-group">
 					<a class="btn fontastic" style="padding-left: 10px; padding-right: 10px;" id="composeUploadButton"
 					data-bind="visible: addAttachmentEnabled()" data-i18n="[title]COMPOSE/ATTACH_FILES">
-					⁺📎
+					📎
 				</a>
 			</div>
 		</div>

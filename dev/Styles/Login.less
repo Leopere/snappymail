@@ -99,7 +99,7 @@
 	.controls > .fontastic:first-child {
 		position: absolute;
 		font-size: 121%;
-		line-height: 38px;
+		line-height: 40px !important;
 		left: 6px;
 	}
 
@@ -140,8 +140,13 @@
 		text-align: var(--right, right);
 	}
 
-	.language-button {
-		padding: 5px;
+	.language-button:not(.icon-spinner) {
+		display: inline-grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		margin-block: -10px;
+		font-size: 19px;
 		text-decoration: none;
 	}
 

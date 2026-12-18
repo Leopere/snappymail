@@ -27,27 +27,13 @@
 .squire-toolbar select[data-action="fontSize"] {
 	width: 5em;
 }
-.squire-toolbar button {
-	font-family: snappymail, var(--fontSans)
-}
-.squire-toolbar button[data-action="bold"] {
-	font-weight: bold;
-}
-.squire-toolbar button[data-action="italic"] {
-	font-style: italic;
+.squire-toolbar button[data-action] {
+	font-family: var(--sm-icons, "snappymail-android");
 }
 
 .squire-toolbar #squire-toolgroup-more {
 	display: none;
 }
-/*
-.squire-toolbar button[data-action="underline"] {
-	text-decoration: underline;
-}
-.squire-toolbar button[data-action="strikethrough"] {
-	text-decoration: line-through;
-}
-*/
 
 @media screen and (max-width: @maxMobileWidth) {
 	#V-PopupsCompose :not(.CompactComposer) > .squire-toolbar.btn-toolbar {

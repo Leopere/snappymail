@@ -87,9 +87,15 @@ export const
 							break;
 						case 'place':
 							element.placeholder = i18n(key.slice(13));
+							if ('search' === element.type) {
+								element.setAttribute('aria-label', element.placeholder);
+							}
 							break;
 						case 'title':
 							element.title = i18n(key.slice(7));
+							if (element.matches('a, button, .btn, [role="button"], .checkboxCheckAll, .flagParent')) {
+								element.setAttribute('aria-label', element.title);
+							}
 							break;
 						// no default
 					}

@@ -6,12 +6,12 @@
 
 		<a class="btn" data-bind="click: newContact" data-icon="✚" data-i18n="CONTACTS/BUTTON_ADD_CONTACT"></a>
 
-		<a class="btn btn-success fontastic" data-bind="command: newMessageCommand">✉</a>
+		<a class="btn btn-success fontastic" data-i18n="[title]FOLDER_LIST/BUTTON_NEW_MESSAGE" data-bind="command: newMessageCommand">✉</a>
 
-		<a class="btn fontastic" data-bind="command: deleteCommand">🗑</a>
+		<a class="btn fontastic" data-i18n="[title]GLOBAL/DELETE" data-bind="command: deleteCommand">🗑</a>
 
 		<div class="btn-group dropdown" data-bind="registerBootstrapDropdown: true, visible: !contacts.importing() && !contacts.syncing()">
-			<a id="contacts-more-dropdown-id" class="btn dropdown-toggle fontastic" href="#">☰</a>
+			<a id="contacts-more-dropdown-id" data-i18n="[title]GLOBAL/MORE" class="btn dropdown-toggle fontastic" href="#">☰</a>
 			<menu class="dropdown-menu right-edge" role="menu" aria-labelledby="contacts-more-dropdown-id">
 				<li role="presentation">
 					<a href="#" data-bind="initDom: importButton">
@@ -152,7 +152,7 @@
 										data-bind="textInput: value">
 								</div>
 							</div>
-							<a href="#" class="btn fontastic" data-bind="visible: !readOnly(), click: addEmail">✚</a>
+							<a href="#" class="btn fontastic" data-bind="visible: !readOnly(), click: addEmail" data-i18n="[title]GLOBAL/EMAIL">✚</a>
 						</div>
 					</div>
 					<div class="control-group" data-bind="visible: tel().length">
@@ -166,7 +166,7 @@
 										data-bind="textInput: value">
 								</div>
 							</div>
-							<a href="#" class="btn fontastic" data-bind="visible: !readOnly(), click: addTel">✚</a>
+							<a href="#" class="btn fontastic" data-bind="visible: !readOnly(), click: addTel" data-i18n="[title]CONTACTS/ADD_MENU_PHONE">✚</a>
 						</div>
 					</div>
 					<div class="control-group" data-bind="visible: url().length">
@@ -180,7 +180,7 @@
 										data-bind="textInput: value">
 								</div>
 							</div>
-							<a href="#" class="btn fontastic" data-bind="visible: !readOnly(), click: addUrl">✚</a>
+							<a href="#" class="btn fontastic" data-bind="visible: !readOnly(), click: addUrl" data-i18n="[title]CONTACTS/ADD_MENU_URL">✚</a>
 						</div>
 					</div>
 					<div class="control-group" data-bind="visible: null != note()">
@@ -270,19 +270,19 @@
 						</a>
 					</li>
 					<li role="presentation">
-						<a href="#" data-bind="click: addEmail">
+						<a href="#" data-bind="click: addEmail" data-i18n="[title]GLOBAL/EMAIL">
 							<i class="fontastic">@</i>
 							<span data-i18n="GLOBAL/EMAIL"></span>
 						</a>
 					</li>
 					<li role="presentation">
-						<a href="#" data-bind="click: addTel">
+						<a href="#" data-bind="click: addTel" data-i18n="[title]CONTACTS/ADD_MENU_PHONE">
 							<i class="fontastic">📞</i>
 							<span data-i18n="CONTACTS/ADD_MENU_PHONE"></span>
 						</a>
 					</li>
 					<li role="presentation">
-						<a href="#" data-bind="click: addUrl">
+						<a href="#" data-bind="click: addUrl" data-i18n="[title]CONTACTS/ADD_MENU_URL">
 							<i class="fontastic">🌍</i>
 							<span data-i18n="CONTACTS/ADD_MENU_URL"></span>
 						</a>
