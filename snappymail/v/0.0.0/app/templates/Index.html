@@ -8,6 +8,23 @@
 	<meta name="robots" content="noindex,nofollow,noodp">
 	<meta name="theme-color" content="{{BaseThemeColor}}">
 	<title></title>
+	<script nonce="">
+		(doc => {
+			const ua = navigator.userAgent;
+			doc.documentElement.dataset.platformIcons = /iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(ua)
+				|| (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+				|| (/Version\/.*Safari\//.test(ua) && !/Android|Chrome|Chromium/.test(ua))
+				? 'apple' : 'android';
+			const font = doc.createElement('link');
+			font.rel = 'preload';
+			font.as = 'font';
+			font.type = 'font/woff2';
+			font.crossOrigin = 'anonymous';
+			font.href = new URL('fonts/snappymail.' + doc.documentElement.dataset.platformIcons + '.woff2',
+				new URL('{{BaseAppMainCssLink}}', doc.baseURI));
+			doc.head.append(font);
+		})(document);
+	</script>
 	<style id="app-boot-css">{{BaseAppBootCss}}</style>
 	<link type="text/css" rel="stylesheet" href="{{BaseAppMainCssLink}}">
 	<link rel="manifest" href="{{BaseAppManifestLink}}">

@@ -33,7 +33,8 @@ export class Selector {
 		koSelectedItem = (koSelectedItem || ko.observable(null)).extend({ toggleSubscribeProperty: [null, 'selected'] });
 
 		this.list = koList;
-		this.listChecked = koComputable(() => koList.filter(item => item.checked())).extend({ rateLimit: 0 });
+		this.listChecked = koList.listChecked
+			|| koComputable(() => koList.filter(item => item.checked())).extend({ rateLimit: 0 });
 
 		this.focusedItem = koFocusedItem;
 		this.selectedItem = koSelectedItem;
@@ -49,16 +50,14 @@ export class Selector {
 		this.sLastUid = '';
 		this.oCallbacks = {};
 
-		const
-			itemSelected = item => {
-				if (koList.hasChecked()) {
-					item || this.oCallbacks.ItemSelect?.(null);
-				} else if (item) {
-					this.oCallbacks.ItemSelect?.(item);
-				}
-			},
-
-			itemSelectedThrottle = (item => itemSelected(item)).debounce(300);
+		let selectionTimer;
+		const itemSelected = item => {
+			if (koList.hasChecked()) {
+				item || this.oCallbacks.ItemSelect?.(null);
+			} else if (item) {
+				this.oCallbacks.ItemSelect?.(item);
+			}
+		};
 
 		this.listChecked.subscribe(items => {
 			if (items.length) {
@@ -71,11 +70,14 @@ export class Selector {
 		let selectedItemUseCallback = true;
 
 		koSelectedItem.subscribe(item => {
-			if (item) {
-//				koList.forEach(subItem => subItem.checked(false));
-				selectedItemUseCallback && itemSelectedThrottle(item);
-			} else {
-				selectedItemUseCallback && itemSelected();
+			clearTimeout(selectionTimer);
+			if (selectedItemUseCallback) {
+				// Coalesce arrow-key navigation, but open explicit choices immediately.
+				if (item && !this.explicitSelection) {
+					selectionTimer = setTimeout(() => itemSelected(item), 300);
+				} else {
+					itemSelected(item);
+				}
 			}
 		});
 
@@ -397,7 +399,12 @@ export class Selector {
 
 	selectMessageItem(messageItem) {
 		this.focusedItem(messageItem);
-		this.selectedItem(messageItem);
+		this.explicitSelection = true;
+		try {
+			this.selectedItem(messageItem);
+		} finally {
+			this.explicitSelection = false;
+		}
 		this.scrollToFocused();
 	}
 }

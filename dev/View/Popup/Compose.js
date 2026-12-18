@@ -1107,6 +1107,12 @@ export class ComposePopupView extends AbstractViewPopup {
 
 	setFocusInPopup() {
 		setTimeout(() => {
+			// The editor may finish loading after the user has started typing.
+			const active = document.activeElement;
+			if (!this.viewModelDom.open || (this.viewModelDom.contains(active)
+				&& active.matches('input, textarea, [contenteditable="true"]'))) {
+				return;
+			}
 			if (!this.to()) {
 				this.to.focused(true);
 			} else if (!this.subject()) {

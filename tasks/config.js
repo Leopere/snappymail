@@ -63,9 +63,14 @@ config.paths.js = {
 			'vendors/bootstrap/js/bootstrap.native.js',
 			'vendors/knockout/build/output/knockout-latest.js',
 //			'vendors/knockout/build/output/knockout-latest.debug.js',
-			'vendors/squire2/dist/squire-raw.js',
 			'vendors/mathiasbynens/punycode.js',
-			'vendors/turndown/turndown.js',
+			'vendors/turndown/turndown.js'
+		]
+	},
+	editor: {
+		name: 'editor.js',
+		src: [
+			'vendors/squire2/dist/squire-raw.js',
 			'dev/External/SquireUI.js'
 		]
 	},

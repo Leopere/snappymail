@@ -209,8 +209,14 @@ abstract class Service
 				'{{BaseAppAdmin}}' => $bAdmin ? 1 : 0
 			);
 
+			$sMainCss = 'css/'.($bAdmin ? 'admin' : 'app').$sAppCssMin.'.css';
+			$sBootJs = 'static/js'.($sAppJsMin ? '/min' : '').'/boot'.$sAppJsMin.'.js';
+			$aTemplateParameters['{{BaseAppMainCssLink}}'] = Utils::WebStaticPath($sMainCss)
+				. '?v=' . \filemtime(APP_VERSION_ROOT_PATH.'static/'.$sMainCss);
+
 			$sCacheFileName = 'TMPL:' . \sha1(
 				Utils::jsonEncode(array(
+					\filemtime(APP_VERSION_ROOT_PATH.$sBootJs),
 					$sLanguage,
 					$oConfig->Get('cache', 'index', ''),
 					$oActions->Plugins()->Hash(),
@@ -234,8 +240,7 @@ abstract class Service
 				$sResult .= '<!--cached-->';
 			} else {
 				$aTemplateParameters['{{BaseAppBootCss}}'] = \file_get_contents(APP_VERSION_ROOT_PATH.'static/css/boot'.$sAppCssMin.'.css');
-				$aTemplateParameters['{{BaseAppBootScript}}'] = \file_get_contents(APP_VERSION_ROOT_PATH.'static/js'.($sAppJsMin ? '/min' : '').'/boot'.$sAppJsMin.'.js');
-				$aTemplateParameters['{{BaseAppMainCssLink}}'] = Utils::WebStaticPath('css/'.($bAdmin ? 'admin' : 'app').$sAppCssMin.'.css');
+				$aTemplateParameters['{{BaseAppBootScript}}'] = \file_get_contents(APP_VERSION_ROOT_PATH.$sBootJs);
 				$aTemplateParameters['{{BaseAppThemeCss}}'] = \preg_replace('/\\s*([:;{},]+)\\s*/s', '$1',
 					$oActions->compileCss($sThemeName, $bAdmin) . $aTemplateParameters['{{BaseBrandCss}}']);
 				$aTemplateParameters['{{BaseLanguage}}'] = $oActions->compileLanguage($sLanguage, $bAdmin);

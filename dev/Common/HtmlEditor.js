@@ -1,12 +1,33 @@
 import { SettingsUserStore } from 'Stores/User/Settings';
+import { SettingsGet } from 'Common/Globals';
+
+let editorScript;
 
 export const
 	WYSIWYGS = ko.observableArray();
 
-WYSIWYGS.push({
-	name: 'Squire',
-	construct: (owner, container, onReady) => onReady(new SquireUI(container))
-});
+const loadEditor = (owner, container, onReady) => {
+	if (!editorScript) {
+		editorScript = rl.loadScript(SettingsGet('StaticLibsJs').replace('/libs.', '/editor.'))
+			.catch(error => {
+				editorScript = null;
+				throw error;
+			});
+	}
+	editorScript.then(() => onReady(new SquireUI(container)), () => {
+		const retry = document.createElement('button');
+		retry.type = 'button';
+		retry.className = 'btn';
+		retry.textContent = 'Retry loading editor';
+		retry.onclick = () => {
+			retry.remove();
+			loadEditor(owner, container, onReady);
+		};
+		container.append(retry);
+	});
+};
+
+WYSIWYGS.push({ name: 'Squire', construct: loadEditor });
 
 rl.registerWYSIWYG = (name, construct) => WYSIWYGS.push({name, construct});
 

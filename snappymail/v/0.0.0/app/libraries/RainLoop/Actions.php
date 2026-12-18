@@ -787,7 +787,8 @@ class Actions
 			fn($sFile) => \is_file($sFile) ? \filemtime($sFile) : 0,
 			[
 				APP_VERSION_ROOT_PATH . 'static/' . $sStaticLibsJsFile,
-				APP_VERSION_ROOT_PATH . 'static/' . $sStaticAppJsFile
+				APP_VERSION_ROOT_PATH . 'static/' . $sStaticAppJsFile,
+				APP_VERSION_ROOT_PATH . 'static/' . \str_replace('/libs.', '/editor.', $sStaticLibsJsFile)
 			]
 		));
 		if ($iStaticJsVersion) {

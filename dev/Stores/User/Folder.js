@@ -222,7 +222,7 @@ FolderUserStore = new class {
 			trash: FolderUserStore.trashFolder(),
 			archive: FolderUserStore.archiveFolder()
 		};
-		forEachObjectEntry(folders, (k,v)=>Settings.set(k+'Folder',v));
+		forEachObjectEntry(folders, (k,v)=>Settings.set(k[0].toUpperCase()+k.slice(1)+'Folder',v));
 		rl.app.Remote.request('SystemFoldersUpdate', null, folders);
 	}
 };

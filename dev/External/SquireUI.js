@@ -690,7 +690,12 @@ class SquireUI
 			this.mode = mode; // 'wysiwyg' or 'plain'
 			cl.add('squire-mode-'+mode);
 			this.onModeChange?.();
-			setTimeout(()=>this.focus(),1);
+			setTimeout(() => {
+				const active = doc.activeElement;
+				if (active === doc.body || this.container.contains(active)) {
+					this.focus();
+				}
+			}, 1);
 		}
 		this.modeSelect.selectedIndex = 'plain' == this.mode ? 1 : 0;
 	}

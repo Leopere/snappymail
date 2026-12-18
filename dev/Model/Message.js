@@ -117,6 +117,8 @@ body > * {
 			unic[email.email] || localEmails.has(email.email) || localEmails.set(email.email, email)
 		);
 
+const senderAvatars = new Map();
+
 export class MessageModel extends AbstractModel {
 	constructor() {
 		super();
@@ -322,11 +324,24 @@ export class MessageModel extends AbstractModel {
 		this.senderEmailsString = list.toString(true);
 		const sender = list[0],
 			address = sender?.email || '',
-			words = (sender?.name || address.split('@')[0]).match(/[\p{L}\p{N}]+/gu) || [];
-		const initials = words.length > 1 ? [words[0], words[words.length - 1]] : words;
-		this.senderInitials = initials.map(word => [...word.toUpperCase()][0]).join('') || '?';
-		this.senderColor = [...(address || this.senderEmailsString).toLowerCase()]
-			.reduce((hash, char) => (hash * 31 + char.codePointAt(0)) % 5, 0);
+			name = sender?.name || address.split('@')[0],
+			identity = address || this.senderEmailsString,
+			key = JSON.stringify([name, identity]);
+		let avatar = senderAvatars.get(key);
+		if (!avatar) {
+			const words = name.match(/[\p{L}\p{N}]+/gu) || [],
+				initials = words.length > 1 ? [words[0], words[words.length - 1]] : words;
+			avatar = {
+				initials: initials.map(word => [...word.toUpperCase()][0]).join('') || '?',
+				color: [...identity.toLowerCase()].reduce((hash, char) => (hash * 31 + char.codePointAt(0)) % 5, 0)
+			};
+			if (senderAvatars.size >= 512) {
+				senderAvatars.delete(senderAvatars.keys().next().value);
+			}
+			senderAvatars.set(key, avatar);
+		}
+		this.senderInitials = avatar.initials;
+		this.senderColor = avatar.color;
 		this.senderClearEmailsString = list.map(email => email?.email).filter(email => email).join(', ');
 	}
 

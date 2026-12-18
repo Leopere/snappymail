@@ -272,17 +272,6 @@ export class FolderCollectionModel extends AbstractCollectionModel
 	storeIt() {
 		FolderUserStore.displaySpecSetting(Settings.app('folderSpecLimit') < this.CountRec);
 
-		if (!(
-				SettingsGet('SentFolder') +
-				SettingsGet('DraftsFolder') +
-				SettingsGet('JunkFolder') +
-				SettingsGet('TrashFolder') +
-				SettingsGet('ArchiveFolder')
-			)
-		) {
-			FolderUserStore.saveSystemFolders(SystemFolders);
-		}
-
 		FolderUserStore.folderList(this);
 
 		FolderUserStore.namespace = this.namespace;
@@ -301,7 +290,10 @@ export class FolderCollectionModel extends AbstractCollectionModel
 		FolderUserStore.trashFolder(normalizeFolder(SystemFolders.Trash));
 		FolderUserStore.archiveFolder(normalizeFolder(SystemFolders.Archive));
 
-//		FolderUserStore.folderList.valueHasMutated();
+		const roles = ['Sent', 'Drafts', 'Junk', 'Trash', 'Archive'];
+		if (!roles.some(role => SettingsGet(role+'Folder')) && roles.some(role => normalizeFolder(SystemFolders[role]))) {
+			FolderUserStore.saveSystemFolders();
+		}
 	}
 
 }

@@ -1,11 +1,5 @@
 (doc => {
 
-const ua = navigator.userAgent;
-doc.documentElement.dataset.platformIcons = /iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(ua)
-	|| (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-	|| (/Version\/.*Safari\//.test(ua) && !/Android|Chrome|Chromium/.test(ua))
-	? 'apple' : 'android';
-
 const
 	qUri = path => doc.location.pathname.replace(/\/+$/,'') + '/?/' + path,
 	eId = id => doc.getElementById('rl-'+id),
@@ -463,9 +457,15 @@ if (!navigator.cookieEnabled) {
 			installNotomoErrorReporter(appData);
 			startTransportKeepAlive();
 		const url = appData.StaticLibsJs,
-			cb = () => rl.app.bootstart();
+			appUrl = url.replace('/libs.', `/${admin?'admin':'app'}.`),
+			cb = () => rl.app.bootstart(),
+			hint = doc.createElement('link');
+		hint.rel = 'preload';
+		hint.as = 'script';
+		hint.href = appUrl;
+		doc.head.append(hint);
 		loadScript(url)
-			.then(() => loadScript(url.replace('/libs.', `/${admin?'admin':'app'}.`)))
+			.then(() => loadScript(appUrl))
 			.then(() => appData.PluginsLink ? loadScript(qUri(appData.PluginsLink)) : Promise.resolve())
 			.then(() => rl.app
 				? cb()

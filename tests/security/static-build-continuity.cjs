@@ -8,6 +8,7 @@ const root = path.resolve(__dirname, '../..');
 const bundles = [
 	'snappymail/v/0.0.0/static/js/min/boot.min.js',
 	'snappymail/v/0.0.0/static/js/min/libs.min.js',
+	'snappymail/v/0.0.0/static/js/min/editor.min.js',
 	'snappymail/v/0.0.0/static/js/min/app.min.js',
 	'snappymail/v/0.0.0/static/js/min/openpgp.min.js'
 ].map(file => path.join(root, file));

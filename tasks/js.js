@@ -51,16 +51,18 @@ const jsOpenPGP = () => {
 };
 
 // libs
-const jsLibs = () => {
-	const src = config.paths.js.libs.src;
+const concatenate = ({src, name}) => {
 	return gulp
 		.src(src)
 		.pipe(expect.real({ errorOnFailure: true }, src))
-		.pipe(concat(config.paths.js.libs.name, { separator: '\n\n' }))
+		.pipe(concat(name, { separator: '\n\n' }))
 		.pipe(eol('\n', true))
 		.pipe(replace(/sourceMappingURL=[a-z0-9.\-_]{1,20}\.map/gi, ''))
 		.pipe(gulp.dest(config.paths.staticJS));
 };
+
+const jsLibs = () => concatenate(config.paths.js.libs);
+const jsEditor = () => concatenate(config.paths.js.editor);
 
 // sieve
 const jsSieve = async () =>
@@ -151,7 +153,7 @@ exports.js = gulp.series(
 	jsClean,
 	jsStageClean,
 	jsLint,
-	gulp.parallel(jsBoot, jsServiceWorker, jsOpenPGP, jsLibs, jsSieve, jsApp, jsAdmin),
+	gulp.parallel(jsBoot, jsServiceWorker, jsOpenPGP, jsLibs, jsEditor, jsSieve, jsApp, jsAdmin),
 	jsMin,
 	jsPublish
 );

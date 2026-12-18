@@ -222,6 +222,7 @@
 }
 
 .messageListItem {
+	contain: layout style paint;
 	background-color: var(--panel-bg-clr, #fff);
 	box-sizing: border-box;
 	cursor: pointer;
@@ -250,7 +251,7 @@
 		max-width: 100%;
 		min-width: 0;
 		position: relative;
-		transform: translate3d(var(--message-swipe-x, 0), 0, 0);
+		transform: translateX(var(--message-swipe-x, 0));
 		transition: transform 180ms ease-out;
 		width: 100%;
 		z-index: 1;
@@ -813,10 +814,10 @@ html:not(.sm-msgView-bottom):not(.sm-msgView-side) .message-selected #V-MailMess
 
 		&:hover .messageListItemContent, .messageListItemContent:focus-within {
 			time, .attachmentParent, .flagParent {
-				display: none;
+				visibility: hidden;
 			}
 
-			.senderParent, .subjectParent {
+			.subjectParent {
 				box-sizing: border-box;
 				padding-inline-end: 150px;
 			}
