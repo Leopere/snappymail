@@ -9,8 +9,20 @@ const os = require('os');
 const path = require('path');
 
 const root = path.resolve(__dirname, '../..');
-const deploy = path.join(root, 'scripts/deploy-production.sh');
-const revision = 'b'.repeat(40);
+// The release entry point verifies local master against origin before calling Jenkins.
+const checkout = fs.mkdtempSync(path.join(os.tmpdir(), 'snappymail-release-git-'));
+process.on('exit', () => fs.rmSync(checkout, { recursive: true, force: true }));
+const git = (...args) => childProcess.execFileSync('git', args, { cwd: checkout, encoding: 'utf8' }).trim();
+fs.mkdirSync(path.join(checkout, 'scripts'));
+for (const file of ['deploy-production.sh', 'jenkins-release.py']) {
+	fs.copyFileSync(path.join(root, 'scripts', file), path.join(checkout, 'scripts', file));
+}
+git('init', '-q', '-b', 'master');
+git('add', 'scripts');
+git('-c', 'user.name=Fixture', '-c', 'user.email=test@example.invalid', 'commit', '-qm', 'Release fixture');
+git('remote', 'add', 'origin', checkout);
+const revision = git('rev-parse', 'HEAD');
+const deploy = path.join(checkout, 'scripts/deploy-production.sh');
 const image = 'ghcr.io/leopere/boompay-snappymail@sha256:' + 'a'.repeat(64);
 const imageId = 'sha256:' + 'c'.repeat(64);
 
