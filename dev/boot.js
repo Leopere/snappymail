@@ -125,7 +125,6 @@ const
 				const host = doc.createElement('div'),
 					root = host.attachShadow({mode: 'open'}),
 					style = doc.createElement('style'),
-					button = doc.createElement('button'),
 					form = doc.createElement('form'),
 					input = doc.createElement('input'),
 					includePath = doc.createElement('input'),
@@ -149,14 +148,11 @@ const
 						'font:14px system-ui}' +
 					'@media(max-width:799px){' +
 						':host{bottom:calc(8px + env(safe-area-inset-bottom))}' +
-						':host > button{height:44px}' +
 						'form{max-width:calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right))}' +
 						'input[type=text]{font-size:16px}}' +
 					'label input{margin-right:6px}.status{min-height:20px;margin:8px 0;color:#9b2c2c}' +
 					'.actions{display:flex;justify-content:flex-end;gap:8px}' +
 					'.cancel{background:white;color:#24324a;border:1px solid #aeb7c7}.ok{color:#276749}';
-				button.type = 'button';
-				button.textContent = 'Report a bug';
 				form.hidden = true;
 				form.setAttribute('aria-label', 'Report a bug');
 				form.innerHTML = '<h2>Report a bug</h2>' +
@@ -187,21 +183,26 @@ const
 				send.textContent = 'Send report';
 				actions.append(cancel, send);
 				form.append(input, pathLabel, status, actions);
-				root.append(style, button, form);
+				root.append(style, form);
 				doc.body.append(host);
 				const updatePath = () => pathText.textContent = includePath.checked
 					? `(Path: ${coarsePath()})` : '(Path: not included)';
 				updatePath();
 				includePath.addEventListener('change', updatePath);
-				button.addEventListener('click', () => {
-					button.hidden = true;
+				doc.documentElement.classList.add('bug-report-enabled');
+				doc.addEventListener('click', event => {
+					const action = event.target.closest?.('#V-SystemDropDown [data-bug-report-action]');
+					if (!action) {
+						return;
+					}
+					event.preventDefault();
+					action.closest('.dropdown')?.ddBtn?.hide();
 					form.hidden = false;
 					input.focus();
 				});
 				cancel.addEventListener('click', () => {
 					form.hidden = true;
-					button.hidden = false;
-					button.focus();
+					doc.getElementById('top-system-dropdown-id')?.focus();
 				});
 				form.addEventListener('submit', event => {
 					event.preventDefault();
@@ -235,9 +236,8 @@ const
 						status.className = 'status ok';
 						status.textContent = 'Bug report sent.';
 						form.hidden = true;
-						button.hidden = false;
-						button.disabled = true;
-						button.textContent = 'Bug reported';
+						doc.documentElement.classList.remove('bug-report-enabled');
+						doc.getElementById('top-system-dropdown-id')?.focus();
 					}).catch(() => {
 						send.disabled = false;
 						status.textContent = 'Could not send the report. Try again.';

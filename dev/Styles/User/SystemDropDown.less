@@ -124,3 +124,16 @@
 		animation-delay: -0.66s;
 	}
 }
+
+html:not(.bug-report-enabled) #V-SystemDropDown .bug-report-item {
+	display: none;
+}
+
+@media (max-width: 799px) {
+	#V-SystemDropDown [data-bug-report-action] {
+		box-sizing: border-box;
+		min-height: 44px;
+		display: flex;
+		align-items: center;
+	}
+}
