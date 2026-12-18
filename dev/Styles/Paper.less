@@ -1,3 +1,4 @@
+.folderScrim { display: none; }
 @font-face {
 	font-family: Inter;
 	font-weight: 100 900;
@@ -52,7 +53,7 @@
 	--border-radius: 0;
 	--input-border-radius: var(--radius-field);
 	--input-bg-clr: var(--color-surface);
-	--input-border-clr: var(--color-field);
+	--input-border-clr: var(--color-line);
 	--input-clr: var(--color-ink);
 	--btn-clr: var(--color-slate);
 	--btn-bg-clr: var(--color-surface);
@@ -84,7 +85,7 @@
 	}
 	.messageListItem {
 		border-bottom-color: var(--color-line);
-		&.unseen { background: var(--color-surface); border-left-color: var(--color-action); }
+		&.unseen { background: var(--color-surface); }
 		&:hover, &.checked, &.selected { background: var(--color-selected); }
 		.messageSnippet { color: var(--color-slate); opacity: 1; }
 		time { color: var(--color-muted); }
@@ -120,13 +121,189 @@
 	#rl-left .buttonCompose { min-height: var(--target-min); }
 	#rl-left .b-folders [data-unread]::after { border-radius: var(--radius-pill); }
 	.messageCategoryBadge { border-radius: var(--radius-pill); }
-	#V-PopupsCompose .tabs > input:checked + label {
-		box-shadow: inset 0 -2px var(--color-action);
+	dialog, .dropdown-menu, .LoginView {
+		box-shadow: none;
+	}
+	input:not([type=checkbox], [type=radio], [type=color], [type=file], [type=range]), textarea, select, #V-PopupsCompose .emailaddresses {
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-field);
+		box-shadow: none;
+		background-color: var(--color-surface);
+		color: var(--color-ink);
+		&:focus-visible, &:focus-within {
+			border-color: var(--color-action);
+			outline: 3px solid var(--color-wash);
+		}
+	}
+	input:is([type=checkbox], [type=radio]) { accent-color: var(--color-action); }
+	select:not([multiple]) {
+		appearance: none;
+		padding-inline-end: 24px;
+		background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+		background-size: 5px 5px;
+		background-position: right 13px center, right 8px center;
+		background-repeat: no-repeat;
+	}
+	#V-SettingsMenu nav a {
+		margin: 3px 6px;
+		border-radius: var(--radius-field);
+		font-size: 16px;
+	}
+	#V-SettingsPane, #V-PopupsContacts {
+		.btn { border-radius: var(--radius-pill); }
+		hr { border-color: var(--color-line); }
+		input::placeholder { color: var(--color-muted); }
+	}
+	#V-PopupsContacts {
+		.e-contact-item {
+			border-inline-start: 3px solid transparent;
+			&:hover, &.selected, &.focused { background: var(--color-selected); }
+			&.selected { border-inline-start-color: var(--color-action); }
+		}
+		.tabs > label { margin: 6px; border-radius: var(--radius-pill); }
+		.right, .tab-content, .control-group > div { min-width: 0; }
+		.b-view-content .property-line input { box-sizing: border-box; width: 100%; }
+		.button-save-contact { background: var(--color-action); color: white; }
+	}
+	#V-PopupsCompose {
+		.b-header { background: var(--color-surface); }
+		.emailaddresses li[draggable] {
+			background: var(--color-segment);
+			color: var(--color-ink);
+			border-color: var(--color-line);
+			box-shadow: none;
+		}
+		.b-header .emailaddresses input { border: 0; outline: 0; background: transparent; }
+		.alert .btn { min-height: 44px; }
+		.alert-warning { background: var(--color-wash); color: var(--color-ink); border-color: var(--color-line); }
+		.tabs {
+			grid-template-columns: max-content max-content 1fr;
+			.tab-content { grid-column: 1 / -1; }
+			> label {
+				border-radius: var(--radius-pill);
+				background: var(--color-segment);
+				padding: 7px 14px;
+				margin: 4px 0 8px 6px;
+				justify-self: start;
+			}
+			> input:checked + label {
+				background: var(--color-wash);
+				color: var(--color-link);
+				box-shadow: none;
+			}
+		}
+		.squire-toolbar {
+			background: var(--color-ground);
+			color: var(--color-ink);
+			select.btn { appearance: none; height: 34px; margin-inline-end: 4px; }
+			.btn:hover { background-color: var(--color-wash); }
+		}
+	}
+	@media screen and (min-width: @maxMobileWidth + 1px) and (max-width: 1400px) {
+		&.sm-msgView-side #rl-right:not(.message-selected) #V-MailMessageView {
+			.top-toolbar {
+				display: flex;
+				padding-block: 0;
+				> div { visibility: hidden; }
+			}
+			.messageView { height: calc(100% - 56px); border-top: 0; }
+		}
+	}
+	#V-MailMessageView {
+		.message-identity-main { align-items: flex-start; }
+		.message-details-toggle { height: 20px; }
+		.message-from-line { flex-wrap: wrap; gap: 6px; }
+		.message-from-line a { margin: 0; padding: 0; }
+		.messageTags { margin: 0; }
+		.message-fixed-button-toolbar .btn:not(.buttonReply) {
+			background: var(--color-surface);
+			border-color: var(--color-line);
+			color: var(--color-ink);
+			&:hover { background: var(--color-wash); }
+		}
+		.message-fixed-button-toolbar .btn, .buttonClose {
+			border-radius: var(--radius-pill) !important;
+			box-sizing: border-box;
+			height: 36px;
+			min-width: 36px;
+			align-content: center;
+		}
+	}
+	#V-MailMessageList > .btn-toolbar, #V-MailMessageView > .top-toolbar {
+		box-sizing: border-box;
+		min-height: 56px;
+		border-bottom: 1px solid var(--color-line) !important;
+	}
+	#V-MailMessageList .messageList { border-top: 0; }
+	#rl-left::-webkit-resizer, #V-MailMessageList::-webkit-resizer { background: transparent; }
+	#V-MailMessageList .buttonMoreSearch {
+		margin-inline-start: 6px;
+		border-radius: var(--radius-field);
+	}
+	.messageListItem {
+		&:not(:hover):not(.msgflag-\\flagged):not(.hasFlaggedSubMessage) .flagParent { opacity: 0; }
+		&.unseen {
+			border-inline-color: transparent !important;
+			&::before {
+				content: '';
+				z-index: 2;
+				pointer-events: none;
+				position: absolute;
+				inset-inline-start: 0;
+				top: 30%;
+				height: 40%;
+				width: 3px;
+				border-radius: 3px;
+				background: var(--color-action);
+			}
+		}
+	}
+	#rl-left .b-folders .pinnedShortcut { color: var(--folders-color); font-weight: 600; opacity: 1; }
+	#V-PopupsAsk {
+		.modal-body { padding: 24px; font-size: 16px; line-height: 1.5; }
+		margin: auto;
+		.passwordError { color: var(--color-ink); font-weight: 600; }
+		.control-group { margin-bottom: 0; }
+		#AskForm { margin-top: 18px; }
+		#askPassword { margin-inline: 0; }
+		input { box-sizing: border-box; max-width: 100%; min-height: 44px; }
+		.buttonYes { background: var(--color-action); color: white; }
+		footer .btn { min-height: 44px; white-space: normal; border-radius: var(--radius-pill); }
 	}
 	.mailFilter { margin-inline-end: var(--spacing-unit); }
-	#V-PopupsCompose .squire-toolbar { background: var(--color-ground); color: var(--color-ink); }
 
 	@media screen and (max-width: @maxMobileWidth) {
+		#V-PopupsContacts {
+			.b-view-content { height: calc(100% - 60px); }
+			.tab-content { padding: 8px; }
+			.control-group > div { margin: 0; width: 100%; }
+			.tabs > label { padding-inline: 3px; }
+			.tabs .tab-content { grid-column: 1 / 4; }
+		}
+		#V-MailMessageView .message-fixed-button-toolbar .btn, #V-MailMessageView .top-toolbar .btn {
+			min-width: 44px;
+			min-height: 44px;
+		}
+		#rl-left { z-index: 104; }
+		&:not(.rl-left-panel-disabled) #rl-left {
+			resize: none;
+			width: min(74vw, 350px);
+			.resizer { display: none; }
+			.folderScrim {
+				display: block;
+				position: fixed;
+				inset: 0 0 0 min(74vw, 350px);
+				background: rgba(15, 23, 42, 0.35);
+				border: none;
+			}
+		}
+		#V-PopupsAsk footer {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			gap: 6px;
+			.btn { width: 100%; margin: 0; }
+		}
+		#V-MailMessageList .buttonCompose { height: 44px; }
 		.btn-toolbar .btn, .messageItemHeader .btn, #V-PopupsCompose header .btn,
 		.buttonMoreSearch, .b-folders a, .folder-tree-read, .flagParent, .messageCheckbox,
 		.checkboxCheckAll, .mailFilter button, .threads-len {

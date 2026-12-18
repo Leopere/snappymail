@@ -49,6 +49,11 @@
 				<div class="message-correspondent">
 					<div class="informationShort message-from-line">
 						<span class="from" data-bind="html: viewFromShort, attr:{ title: message().from }"></span>
+						<div class="messageTags" data-bind="visible: assignedTags().length">
+							<span class="messageAssignedTags" data-bind="foreach: assignedTags">
+								<span class="focused" data-bind="text: label, css: css"></span>
+							</span>
+						</div>
 						<span class="message-authentication" aria-label="Sender authentication" data-bind="visible: authResults().length, foreach: authResults">
 							<span data-bind="text: name + ' ' + status, attr: {title: detail}, css: {'iconcolor-green': status === 'pass', 'iconcolor-red': status === 'fail'}"></span>
 						</span>
@@ -92,7 +97,7 @@
 					</span>
 					<!-- ko if: tagsAllowed -->
 					<div class="btn-group" data-bind="registerBootstrapDropdown: true">
-						<a class="btn btn-thin btn-transparent dropdown-toggle message-tags-button" id="tags-dropdown-id"
+						<a class="btn dropdown-toggle message-tags-button" id="tags-dropdown-id"
 							href="#" tabindex="0" data-i18n="[title]MESSAGE/TAGS">
 							<span class="fontastic" aria-hidden="true">🏷</span>
 						</a>
@@ -291,11 +296,6 @@
 				</table>
 			</div>
 			<div class="hasVirus" data-bind="visible: message().hasVirus" data-i18n="MESSAGE/HAS_VIRUS_WARNING"></div>
-			<div class="messageTags" data-bind="visible: assignedTags().length">
-				<span class="messageAssignedTags" data-bind="foreach: assignedTags">
-					<span class="focused" data-bind="text: label, css: css"></span>
-				</span>
-			</div>
 		</div>
 		<div id="messageItem">
 			<div tabindex="0" data-bind="hasfocus: messageDomFocused">
